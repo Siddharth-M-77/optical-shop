@@ -188,7 +188,7 @@ export default function AdminShell({ children, shopName = 'Admin' }) {
         </div>
 
         <main className="lg:pl-64">
-          <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-10">{children}</div>
+          <div className="admin-container py-6 sm:py-10">{children}</div>
         </main>
       </div>
     </AdminContext.Provider>

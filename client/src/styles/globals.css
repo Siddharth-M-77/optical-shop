@@ -95,6 +95,11 @@
     @apply origin-left scale-x-100;
   }
 
+  /* Admin content width: roomy on big screens without lines getting too long */
+  .admin-container {
+    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-8 xl:px-10;
+  }
+
   .input {
     @apply w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-neutral-400 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10;
   }

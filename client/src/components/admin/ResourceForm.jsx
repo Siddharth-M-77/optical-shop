@@ -11,6 +11,9 @@ import { Field, getIn, altProblem } from './fields';
 import AreaQuality from './AreaQuality';
 import { Card, PageHeader } from './ui';
 
+/** Section titles that render in the right-hand sidebar on wide screens (override with `side: true/false`). */
+const SIDE_SECTION = /^(Visibility|Publishing|Image|Logo|Cover image|Photo \(optional\)|SEO \(Google\))$/;
+
 /** Top-level keys this form is allowed to send (derived from the configured fields). */
 const fieldRoots = (sections) => [...new Set(sections.flatMap((s) => s.fields.map((f) => f.name.split('.')[0])))];
 
@@ -131,6 +134,23 @@ export default function ResourceForm({ rkey, config, id }) {
     );
   }
 
+  // Settings-like sections go to the right-hand sidebar on wide screens
+  const isSide = (s) => s.side ?? SIDE_SECTION.test(s.title);
+  const mainSections = config.sections.filter((s) => !isSide(s));
+  const sideSections = config.sections.filter(isSide);
+
+  const renderSection = (section, narrow) => (
+    <Card key={section.title} title={section.title} description={section.description}>
+      <div className={cn('grid grid-cols-1 gap-4', !narrow && 'md:grid-cols-2 2xl:gap-5')}>
+        {section.fields.map((field) => (
+          <div key={field.name} className={cn(!narrow && field.span === 2 && 'md:col-span-2')}>
+            <Field field={field} form={form} setForm={setForm} />
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+
   const title = isNew ? `New ${config.singular.toLowerCase()}` : getIn(form, config.titleKey) || config.singular;
   const publicUrl = !isNew && config.publicPath && form.slug ? config.publicPath(form) : null;
 
@@ -164,23 +184,15 @@ export default function ResourceForm({ rkey, config, id }) {
 
       {config.qualityCheck && <AreaQuality form={form} id={id} />}
 
-      <div className="space-y-4">
-        {config.sections.map((section) => (
-          <Card key={section.title} title={section.title} description={section.description}>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {section.fields.map((field) => (
-                <div key={field.name} className={cn(field.span === 2 && 'md:col-span-2')}>
-                  <Field field={field} form={form} setForm={setForm} />
-                </div>
-              ))}
-            </div>
-          </Card>
-        ))}
+      {/* Wide screens: content on the left, settings-type sections in a sticky sidebar */}
+      <div className={cn('grid grid-cols-1 gap-4', sideSections.length > 0 && 'xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start 2xl:grid-cols-[minmax(0,1fr)_400px]')}>
+        <div className="min-w-0 space-y-4">{mainSections.map((s) => renderSection(s, false))}</div>
+        {sideSections.length > 0 && <aside className="min-w-0 space-y-4 xl:sticky xl:top-6">{sideSections.map((s) => renderSection(s, true))}</aside>}
       </div>
 
       {/* Sticky save bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/90 backdrop-blur lg:left-64">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
+        <div className="admin-container flex items-center justify-between gap-4 py-3">
           <span className="text-xs text-neutral-500">{dirty ? 'You have unsaved changes' : isNew ? '' : 'All changes saved'}</span>
           <button type="submit" disabled={saving || (!dirty && !isNew)} className="btn-primary px-6 py-2.5">
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}

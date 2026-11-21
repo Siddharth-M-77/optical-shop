@@ -167,7 +167,7 @@ export default function SettingsPage() {
   return (
     <form onSubmit={save} className="pb-24">
       <PageHeader title="Shop settings" subtitle="Your shop's details as shown across the website." />
-      <div className="space-y-4">
+      <div className="gap-4 space-y-4 xl:columns-2 xl:space-y-0 [&>*]:mb-4 [&>*]:break-inside-avoid">
         {SECTIONS.map((section) => (
           <Card key={section.title} title={section.title} description={section.description}>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -208,7 +208,7 @@ export default function SettingsPage() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/90 backdrop-blur lg:left-64">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
+        <div className="admin-container flex items-center justify-between gap-4 py-3">
           <span className="text-xs text-neutral-500">{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>
           <button type="submit" disabled={saving || !dirty} className="btn-primary px-6 py-2.5">
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
