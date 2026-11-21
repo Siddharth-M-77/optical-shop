@@ -12,6 +12,7 @@ import { errorHandler, notFound } from './middlewares/errorHandler.js';
 import { apiLimiter } from './middlewares/rateLimiter.js';
 import routes from './routes/index.js';
 import { UPLOAD_ROOT } from './services/storage.service.js';
+import { serveFromGridfs } from './services/gridfs.service.js';
 import ApiError from './utils/ApiError.js';
 import { morganStream } from './utils/logger.js';
 
@@ -56,7 +57,9 @@ app.use(hpp()); // prevents HTTP parameter pollution (?a=1&a=2)
 // ---------- Logging ----------
 app.use(env.isProd ? morgan('combined', { stream: morganStream, skip: (req) => req.path === '/health' }) : morgan('dev'));
 
-// ---------- Static uploads (local driver) ----------
+// ---------- Uploaded images ----------
+// 1) MongoDB GridFS (UPLOAD_DRIVER=gridfs + migrated files), 2) fallback to files on disk
+app.use('/uploads', serveFromGridfs);
 app.use(
   '/uploads',
   express.static(UPLOAD_ROOT, {

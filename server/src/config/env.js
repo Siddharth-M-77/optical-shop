@@ -27,7 +27,7 @@ const schema = z.object({
   REVALIDATE_URL: optionalString,
   REVALIDATE_SECRET: z.string().min(16, 'REVALIDATE_SECRET must be at least 16 characters'),
 
-  UPLOAD_DRIVER: z.enum(['local', 'cloudinary']).default('local'),
+  UPLOAD_DRIVER: z.enum(['local', 'gridfs', 'cloudinary']).default('local'),
   UPLOADS_BASE_URL: z.string().url().default('http://localhost:5050/uploads'),
   MAX_UPLOAD_MB: z.coerce.number().positive().default(5),
   CLOUDINARY_CLOUD_NAME: optionalString,

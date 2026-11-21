@@ -12,7 +12,8 @@
     "start": "NODE_ENV=production node src/server.js",
     "seed": "node src/seed/index.js",
     "seed:fresh": "node src/seed/index.js --fresh",
-    "seed:photos": "node src/seed/photos.js"
+    "seed:photos": "node src/seed/photos.js",
+    "images:to-db": "node src/seed/imagesToDb.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

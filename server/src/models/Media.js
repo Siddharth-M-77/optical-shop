@@ -4,7 +4,7 @@ const mediaSchema = new mongoose.Schema(
   {
     url: { type: String, required: true },
     publicId: { type: String, required: true, index: true }, // Cloudinary public_id or local relative path
-    provider: { type: String, enum: ['local', 'cloudinary'], required: true },
+    provider: { type: String, enum: ['local', 'gridfs', 'cloudinary'], required: true },
     alt: { type: String, trim: true, default: '', maxlength: 200 },
     filename: { type: String, trim: true },
     mimeType: String,
