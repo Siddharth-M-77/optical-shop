@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/site-config';
 /**
  * Admin resource definitions. Each entry drives a generic list page and form page:
  *   /admin/<key>          → list   (columns, search, active toggle, delete)
@@ -22,6 +23,12 @@ const seoSection = {
 };
 
 const slugField = { name: 'slug', label: 'URL slug', type: 'text', hint: 'Leave blank to generate from the name' };
+
+const GALLERY_ALT = { store: 'Dukaan ki photo', products: 'Chashme aur frames ki photo', events: 'Event ki photo' };
+
+/** Description for gallery photos saved without one, e.g. "Dukaan ki photo, <shop>, Baghauli". */
+const galleryAlt = (form, text) =>
+  `${text || GALLERY_ALT[form.category] || 'Photo'}, ${siteConfig.name}, ${siteConfig.village}`;
 
 /** Hindi translation block. The /hi/... page goes live only when Title AND Content are filled in. */
 const hindiSection = (path) => ({
@@ -311,7 +318,7 @@ export const RESOURCES = {
     label: 'Gallery',
     singular: 'Gallery photo',
     endpoint: '/admin/gallery',
-    intro: 'Photos in the “Store” album appear in the “Step inside our store” section on the homepage and About page. All photos appear on the /gallery page.',
+    intro: 'Photos saved here appear only on the /gallery page, which is public when the CMS pages are enabled. Home and About page photos are files in client/public/images.',
     titleKey: 'caption',
     imageKey: 'image',
     columns: [
@@ -324,14 +331,14 @@ export const RESOURCES = {
       {
         title: 'Photo',
         fields: [
-          { name: 'image', label: 'Image', type: 'image', folder: 'gallery', altFrom: 'caption', required: true, span: 2 },
+          { name: 'image', label: 'Image', type: 'image', folder: 'gallery', altFrom: 'caption', altFallback: galleryAlt, required: true, span: 2 },
           { name: 'caption', label: 'Caption', type: 'text' },
           {
             name: 'category',
             label: 'Album',
             type: 'select',
             options: [
-              { value: 'store', label: 'Store — shop photos (shown on homepage & About page)' },
+              { value: 'store', label: 'Store — shop photos' },
               { value: 'products', label: 'Products — frames & displays' },
               { value: 'events', label: 'Events — eye camps etc.' },
             ],

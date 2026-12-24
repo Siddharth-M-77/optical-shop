@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { ArrowLeft, Loader2, Save, Trash2, ExternalLink } from 'lucide-react';
 import { api } from '@/lib/admin-api';
 import { cn } from '@/lib/utils';
-import { Field, getIn, altProblem } from './fields';
+import { Field, getIn, altProblem, withAutoAlt } from './fields';
 import AreaQuality from './AreaQuality';
 import { Card, PageHeader } from './ui';
 
@@ -78,10 +78,12 @@ export default function ResourceForm({ rkey, config, id }) {
 
   const save = async (e) => {
     e?.preventDefault();
+    const data = config.sections.flatMap((s) => s.fields).reduce(withAutoAlt, form);
+    if (data !== form) setForm(data);
     // Block save when any image has a filename / too-short alt text
     for (const sec of config.sections) {
       for (const f of sec.fields) {
-        const v = getIn(form, f.name);
+        const v = getIn(data, f.name);
         const imgs = f.type === 'image' ? [v] : f.type === 'images' ? v || [] : [];
         const bad = imgs.map(altProblem).find(Boolean);
         if (bad) {
@@ -94,11 +96,11 @@ export default function ResourceForm({ rkey, config, id }) {
     setSaving(true);
     setError('');
     try {
-      const payload = buildPayload(form, config.sections);
+      const payload = buildPayload(data, config.sections);
       const saved = isNew ? await api.post(config.endpoint, payload) : await api.patch(`${config.endpoint}/${id}`, payload);
       toast.success(`${config.singular} ${isNew ? 'created' : 'saved'}`);
       if (isNew) {
-        setInitial(JSON.stringify(form)); // avoid the unsaved-changes prompt on redirect
+        setInitial(JSON.stringify(data)); // avoid the unsaved-changes prompt on redirect
         router.replace(`/admin/${rkey}/${saved?._id || ''}`);
       } else {
         // Re-fetch so populated relations (brand/category names) are fresh

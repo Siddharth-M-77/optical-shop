@@ -40,6 +40,20 @@ export function altProblem(img) {
   return null;
 }
 
+/**
+ * Fills in missing or too-short alt text from the caption and the field's altFallback(form).
+ * Fields without altFallback are returned unchanged, so their description stays mandatory.
+ */
+export function withAutoAlt(form, field) {
+  const img = getIn(form, field.name);
+  if (field.type !== 'image' || !field.altFallback || !img?.url) return form;
+  const own = (img.alt || '').trim();
+  if (own.length >= 5) return form;
+  const caption = (getIn(form, field.altFrom) || '').trim();
+  const alt = caption.length >= 5 ? caption : field.altFallback(form, own || caption);
+  return setIn(form, field.name, { ...img, alt: alt.slice(0, 200) });
+}
+
 const inputCls =
   'w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-neutral-400 transition focus:border-ink focus:outline-none focus:ring-4 focus:ring-ink/5';
 
@@ -300,7 +314,9 @@ function RichText({ value, onChange }) {
 
 /* ------------------------------------------------------------------ images */
 
-function Thumb({ img, onRemove, onAlt, main }) {
+function Thumb({ img, onRemove, onAlt, main, autoAlt }) {
+  // With autoAlt, a short description is completed on save, so it is not an error
+  const problem = autoAlt && (img.alt || '').trim().length < 5 ? null : altProblem(img);
   return (
     <div className="group relative">
       <div className="relative aspect-square overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-neutral-200">
@@ -324,13 +340,13 @@ function Thumb({ img, onRemove, onAlt, main }) {
           <input
             value={img.alt || ''}
             onChange={(e) => onAlt(e.target.value)}
-            placeholder="Describe the photo (alt text)"
+            placeholder={autoAlt ? 'Description (optional)' : 'Describe the photo (alt text)'}
             className={cn(
               'mt-1.5 w-full rounded-lg border px-2 py-1 text-[11px] focus:outline-none',
-              altProblem(img) ? 'border-red-300 bg-red-50 focus:border-red-500' : 'border-neutral-200 focus:border-ink'
+              problem ? 'border-red-300 bg-red-50 focus:border-red-500' : 'border-neutral-200 focus:border-ink'
             )}
           />
-          {altProblem(img) && <span className="mt-1 block text-[10px] leading-tight text-red-600">{altProblem(img)}</span>}
+          {problem && <span className="mt-1 block text-[10px] leading-tight text-red-600">{problem}</span>}
         </>
       )}
     </div>
@@ -392,7 +408,7 @@ function SingleImage({ value, onChange, field, form }) {
   if (value?.url) {
     return (
       <div className="w-40">
-        <Thumb img={value} onRemove={() => onChange(null)} onAlt={(alt) => onChange({ ...value, alt })} />
+        <Thumb img={value} autoAlt={!!field.altFallback} onRemove={() => onChange(null)} onAlt={(alt) => onChange({ ...value, alt })} />
       </div>
     );
   }
