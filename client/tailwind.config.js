@@ -9,7 +9,7 @@ const withVar = (name) => `rgb(var(${name}) / <alpha-value>)`;
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./src/**/*.{js,jsx}'],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     container: {
       center: true,
@@ -42,6 +42,7 @@ export default {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         heading: ['var(--font-heading)', 'Georgia', 'serif'],
+        hindi: ['var(--font-hindi)', 'Noto Sans Devanagari', 'sans-serif'],
       },
       boxShadow: {
         soft: '0 1px 2px rgba(14,20,36,.04), 0 8px 24px -8px rgba(14,20,36,.08)',

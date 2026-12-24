@@ -45,7 +45,7 @@ export default function HindiArticle({ doc, settings, enPath, crumbs = [], image
             <Calendar className="h-4 w-4" /> {HI.bookTest}
           </Link>
           {settings?.phone && (
-            <TrackedLink kind="call" href={`tel:${cleanPhoneNumber(settings.phone)}`} className="btn-glass">
+            <TrackedLink kind="call" href={`tel:+${cleanPhoneNumber(settings.phone)}`} className="btn-glass">
               {HI.callUs} <ArrowRight className="h-4 w-4" />
             </TrackedLink>
           )}

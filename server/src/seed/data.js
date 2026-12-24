@@ -1,48 +1,36 @@
 /**
- * Sample content for a fictional optical store. Replace everything from the admin panel.
+ * siteSettings holds the shop's real details. Everything else here (brands, products, prices,
+ * reviews, offers, blog posts) is invented sample content: replace or delete it in the admin
+ * panel before turning on the public CMS pages.
  */
 
 export const siteSettings = {
-  shopName: 'Maddhesiya Chasma Ghar',
-  legalName: 'Maddhesiya Chasma Ghar',
-  tagline: 'Free Eye Test • Branded Frames • Expert Opticians',
-  phone: '+91 98765 43210',
-  alternatePhone: '+91 22 2634 5678',
-  whatsapp: '+91 98765 43210',
-  email: 'hello@maddhesiya-chasma-ghar.example',
+  shopName: 'Maddheshiya Chasma Ghar',
+  legalName: 'Maddheshiya Chasma Ghar',
+  tagline: 'Optician in Baghauli, near Khalilabad',
+  phone: '+91 88588 69715',
+  whatsapp: '+91 88588 69715',
   address: {
-    streetAddress: 'Shop No. 4, Sunshine Plaza, Lokhandwala Complex Road',
-    area: 'Andheri West',
-    city: 'Mumbai',
-    state: 'Maharashtra',
-    postalCode: '400053',
+    streetAddress: 'Banjariya Road, Baghauli',
+    area: 'Baghauli',
+    city: 'Balushasan',
+    state: 'Uttar Pradesh',
+    postalCode: '272175',
     country: 'IN',
   },
-  googleMapEmbed: 'https://www.google.com/maps?q=19.1364,72.8296&z=16&output=embed',
-  googleMapLink: 'https://www.google.com/maps/dir/?api=1&destination=19.1364,72.8296',
-  geo: { lat: 19.1364, lng: 72.8296 },
-  openingHours: [
-    { day: 'Monday', isOpen: true, open: '10:00', close: '21:00' },
-    { day: 'Tuesday', isOpen: true, open: '10:00', close: '21:00' },
-    { day: 'Wednesday', isOpen: true, open: '10:00', close: '21:00' },
-    { day: 'Thursday', isOpen: true, open: '10:00', close: '21:00' },
-    { day: 'Friday', isOpen: true, open: '10:00', close: '21:00' },
-    { day: 'Saturday', isOpen: true, open: '10:00', close: '21:30' },
-    { day: 'Sunday', isOpen: true, open: '11:00', close: '19:00' },
-  ],
-  priceRange: '₹₹',
-  social: {
-    facebook: 'https://www.facebook.com/',
-    instagram: 'https://www.instagram.com/',
-    youtube: 'https://www.youtube.com/',
-  },
-  gbpReviewLink: 'https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID',
-  gbpProfileLink: 'https://maps.google.com/?cid=YOUR_CID',
+  googleMapEmbed: 'https://www.google.com/maps?q=26.8344863,83.06477&z=16&output=embed',
+  googleMapLink: 'https://www.google.com/maps/dir/?api=1&destination=26.8344863,83.06477',
+  geo: { lat: 26.8344863, lng: 83.06477 },
+  openingHours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => ({
+    day,
+    isOpen: true,
+    open: '10:00',
+    close: '21:00',
+  })),
   theme: { primaryColor: '#0f4c81', secondaryColor: '#f59e0b', accentColor: '#0ea5e9' },
-  footerText:
-    'Maddhesiya Chasma Ghar is a trusted optical shop in Andheri West, Mumbai offering free computerised eye tests, branded eyeglasses, sunglasses and contact lenses since 2009.',
-  announcementBar: { text: 'Free computerised eye test on every visit – Book your slot today!', link: '/book-appointment', isActive: true },
-  whatsappDefaultMessage: 'Hi Maddhesiya Chasma Ghar! I would like to know more about your eyewear.',
+  footerText: '',
+  announcementBar: { text: '', link: '', isActive: false },
+  whatsappDefaultMessage: 'Namaste, mujhe chashme ke baare mein jaankari chahiye.',
 };
 
 export const seoSettings = {

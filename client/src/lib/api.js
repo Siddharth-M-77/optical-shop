@@ -1,8 +1,11 @@
 /**
  * Server-side API client for Next.js SSR / SSG / ISR.
- * Talks directly to Express using API_INTERNAL_URL (defaults to http://127.0.0.1:5050/api/v1).
+ * Talks directly to Express using API_INTERNAL_URL. Returns null without any network call
+ * when the CMS is disabled, so the core website builds and runs without a backend.
  */
-const API_URL = process.env.API_INTERNAL_URL || 'http://127.0.0.1:5050/api/v1';
+import { cmsEnabled, siteConfig } from './site-config';
+
+const API_URL = process.env.API_INTERNAL_URL;
 const REVALIDATE_SECONDS = parseInt(process.env.REVALIDATE_SECONDS || '3600', 10);
 
 /**
@@ -11,6 +14,7 @@ const REVALIDATE_SECONDS = parseInt(process.env.REVALIDATE_SECONDS || '3600', 10
  * @param {Object} options - custom fetch options (tags, cache, revalidate)
  */
 export async function fetchAPI(endpoint, { tags = [], revalidate = REVALIDATE_SECONDS, cache } = {}) {
+  if (!cmsEnabled || !API_URL) return null;
   const url = `${API_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
   const fetchOptions = {
@@ -45,7 +49,33 @@ export async function fetchAPI(endpoint, { tags = [], revalidate = REVALIDATE_SE
 }
 
 // Convenience helpers
-export const getSettings = () => fetchAPI('/settings', { tags: ['settings'] });
+/**
+ * CMS settings (theme, logo, social links) with the shop's name, address, phone, hours and map
+ * always taken from site-config, so these details are identical on every page.
+ */
+export const getSettings = async () => {
+  const cms = await fetchAPI('/settings', { tags: ['settings'] });
+  const { address, phone, hours, maps, geo } = siteConfig;
+  return {
+    ...cms,
+    shopName: siteConfig.name,
+    hiShopName: siteConfig.nameHi,
+    phone: phone.display,
+    alternatePhone: undefined,
+    whatsapp: phone.display,
+    address: {
+      streetAddress: address.street,
+      city: address.locality,
+      state: address.region,
+      postalCode: address.postalCode,
+      country: address.countryCode,
+    },
+    geo: { lat: geo.latitude, lng: geo.longitude },
+    googleMapLink: maps.directions,
+    googleMapEmbed: maps.embed,
+    openingHours: hours.days.map((day) => ({ day, isOpen: true, open: hours.opens, close: hours.closes })),
+  };
+};
 export const getSeoSettings = () => fetchAPI('/seo', { tags: ['seo', 'settings'] });
 export const getHomepage = () => fetchAPI('/homepage', { tags: ['homepage'] });
 export const getCategories = async () => {

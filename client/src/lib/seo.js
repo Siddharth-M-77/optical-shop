@@ -3,7 +3,9 @@
  * Falls back to global SEOSettings and SiteSettings.
  */
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+import { siteConfig } from './site-config';
+
+export const SITE_URL = siteConfig.url;
 
 /**
  * Builds hreflang alternates for a page that has both an English and a Hindi URL.
@@ -44,7 +46,7 @@ export function buildPageMetadata({
   seoSettings = null,
   siteSettings = null,
 }) {
-  const shopName = siteSettings?.shopName || 'Optical Shop';
+  const shopName = siteSettings?.shopName || siteConfig.name;
   const area = siteSettings?.address?.area;
   const city = siteSettings?.address?.city;
   const locationTag = area && city ? ` in ${area}, ${city}` : city ? ` in ${city}` : '';
@@ -92,19 +94,6 @@ export function buildPageMetadata({
     },
     twitter: { card: 'summary_large_image', title: finalTitle, description: finalDescription, images: [ogImgUrl] },
     robots,
-  };
-}
-
-/** Site-wide verification tags (Search Console, Bing) for the root layout. */
-export function buildVerification(seoSettings) {
-  const google = seoSettings?.googleSearchConsoleVerification?.trim();
-  const bing = seoSettings?.bingVerification?.trim();
-  if (!google && !bing) return undefined;
-  // Accept either the bare token or the full <meta ... content="..."> snippet
-  const token = (v) => (v?.match(/content=["']([^"']+)["']/i)?.[1] || v || '').trim();
-  return {
-    ...(google && { google: token(google) }),
-    ...(bing && { other: { 'msvalidate.01': token(bing) } }),
   };
 }
 

@@ -1,4 +1,14 @@
 import { NextResponse } from 'next/server';
+import { cmsEnabled } from '@/lib/site-config';
+
+/**
+ * Redirect within this site, or to a full URL. Uses the Host header sent by Nginx because
+ * req.nextUrl.origin is the internal localhost address behind a reverse proxy.
+ */
+function redirectTo(req, target, status) {
+  const proto = req.headers.get('x-forwarded-proto') || 'http';
+  return NextResponse.redirect(new URL(target, `${proto}://${req.headers.get('host')}`), status);
+}
 
 /**
  * In-memory cache for redirects to prevent hitting backend on every single page request.
@@ -14,7 +24,7 @@ async function getRedirectMap() {
   }
 
   try {
-    const apiUrl = process.env.API_INTERNAL_URL || 'http://127.0.0.1:5050/api/v1';
+    const apiUrl = process.env.API_INTERNAL_URL;
     const res = await fetch(`${apiUrl}/redirects`, { next: { revalidate: 60 } });
     if (!res.ok) return redirectsCache || new Map();
     const json = await res.json();
@@ -46,22 +56,19 @@ export async function middleware(req) {
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     const hasSession = req.cookies.has('accessToken') || req.cookies.has('refreshToken');
     if (!hasSession && !pathname.startsWith('/admin/login')) {
-      const url = new URL('/admin/login', req.nextUrl.origin);
-      url.searchParams.set('next', pathname);
-      return NextResponse.redirect(url);
+      return redirectTo(req, `/admin/login?next=${encodeURIComponent(pathname)}`, 307);
     }
     return NextResponse.next();
   }
+
+  // CMS-managed redirects need the backend
+  if (!cmsEnabled || !process.env.API_INTERNAL_URL) return NextResponse.next();
 
   const map = await getRedirectMap();
   const match = map.get(pathname);
 
   if (match) {
-    const destination = match.to.startsWith('http')
-      ? match.to
-      : new URL(match.to, req.nextUrl.origin);
-    const statusCode = match.type === 302 ? 302 : 301;
-    return NextResponse.redirect(destination, statusCode);
+    return redirectTo(req, match.to, match.type === 302 ? 302 : 301);
   }
 
   return NextResponse.next();

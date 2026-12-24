@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, Glasses, Loader2, LogIn } from 'lucide-react';
 import { auth } from '@/lib/admin-api';
@@ -111,9 +112,9 @@ export default function AdminLoginPage() {
             <LoginForm />
           </Suspense>
           <p className="mt-8 text-center text-xs text-neutral-400">
-            <a href="/" className="hover:text-ink">
+            <Link href="/" className="hover:text-ink">
               ← Back to website
-            </a>
+            </Link>
           </p>
         </div>
       </div>

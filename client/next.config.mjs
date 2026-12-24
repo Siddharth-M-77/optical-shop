@@ -1,13 +1,19 @@
-const backend = process.env.BACKEND_ORIGIN || 'http://127.0.0.1:5050';
+// The Express backend is optional. Without these variables the core website needs no backend.
+const backend = process.env.BACKEND_ORIGIN;
 
-// Allow next/image to optimise images from the upload host(s) and Cloudinary
-const imageHosts = (process.env.IMAGE_HOSTS || 'localhost,127.0.0.1,res.cloudinary.com')
+const imageHosts = (process.env.IMAGE_HOSTS || '')
   .split(',')
   .map((h) => h.trim())
   .filter(Boolean);
 
+const cmsEnabled = process.env.NEXT_PUBLIC_ENABLE_CMS === 'true';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Always defined, so checks on it are resolved at build time
+  env: { NEXT_PUBLIC_ENABLE_CMS: String(cmsEnabled) },
+  // CMS routes are named *.cms.js, so they only exist in the build when the CMS is enabled
+  pageExtensions: ['tsx', 'ts', 'jsx', 'js', ...(cmsEnabled ? ['cms.js'] : [])],
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
@@ -23,13 +29,14 @@ const nextConfig = {
     optimizePackageImports: ['lucide-react'],
   },
   // Proxy API + uploads through this origin so admin auth cookies stay first-party.
-  // In production Nginx routes these paths straight to Express (see deployment guide).
   async rewrites() {
+    if (!backend) return [];
     return [
       { source: '/api/v1/:path*', destination: `${backend}/api/v1/:path*` },
       { source: '/uploads/:path*', destination: `${backend}/uploads/:path*` },
     ];
   },
+  // HSTS is set in Nginx because it only makes sense over HTTPS.
   async headers() {
     return [
       {
@@ -39,11 +46,9 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          // No script-src/frame-src: these would need upkeep for GA4 and Google Maps
+          { key: 'Content-Security-Policy', value: "object-src 'none'; base-uri 'self'; frame-ancestors 'self'" },
         ],
-      },
-      {
-        source: '/_next/static/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },

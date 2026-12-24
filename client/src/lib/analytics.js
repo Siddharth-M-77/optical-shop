@@ -1,9 +1,12 @@
 'use client';
 
 /**
- * GA4 event helper. Events used as conversions (mark them as "Key events" in GA4 →
- * Admin → Events): whatsapp_click, call_click, appointment_submit, direction_click.
- * Safe to call when GA isn't configured — it simply does nothing.
+ * GA4 event helper. Safe to call when GA is missing or blocked: it does nothing and
+ * never prevents the browser from following the link.
+ *
+ * Events: call_click, whatsapp_click, direction_click, appointment_submit.
+ * @param {string} name
+ * @param {Record<string, unknown>} [params]
  */
 export function trackEvent(name, params = {}) {
   try {
