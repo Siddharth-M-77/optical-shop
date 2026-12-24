@@ -14,7 +14,7 @@ export default function PhotoFigure({ photo, sizes, priority = false, caption = 
         priority={priority}
         className="aspect-[4/3] w-full rounded-3xl bg-neutral-200 object-cover"
       />
-      {caption && <figcaption className="mt-3 text-neutral-700">{photo.caption}</figcaption>}
+      {caption && photo.caption && <figcaption className="mt-3 text-neutral-700">{photo.caption}</figcaption>}
     </figure>
   );
 }

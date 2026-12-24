@@ -318,7 +318,7 @@ export const RESOURCES = {
     label: 'Gallery',
     singular: 'Gallery photo',
     endpoint: '/admin/gallery',
-    intro: 'Photos saved here appear only on the /gallery page, which is public when the CMS pages are enabled. Home and About page photos are files in client/public/images.',
+    intro: 'Photos uploaded here from the live admin panel appear on the Home page within about 5 minutes. The photo with the lowest display order in the “Store” album is shown at the top.',
     titleKey: 'caption',
     imageKey: 'image',
     columns: [

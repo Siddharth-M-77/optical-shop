@@ -9,6 +9,7 @@ import PhotoFigure from '@/components/site/PhotoFigure';
 import ShopMap from '@/components/site/ShopMap';
 import { pageMetadata } from '@/lib/page-metadata';
 import { photos } from '@/lib/photos';
+import { getShopPhotos } from '@/lib/shop-photos';
 import { opticianSchema } from '@/lib/shop-schema';
 import { services, siteConfig, type ServiceKey } from '@/lib/site-config';
 
@@ -30,8 +31,15 @@ const serviceIcons: Record<ServiceKey, typeof Eye> = {
   delivery: Truck,
 };
 
-export default function HomePage() {
+export default async function HomePage() {
   const { name, nameHi, village, nearbyTown, district, address, hours, payments, parking } = siteConfig;
+
+  // Photos from the admin gallery replace the placeholders: the first one goes on top
+  const uploaded = await getShopPhotos();
+  const heroPhoto = uploaded[0] ?? photos.storefront;
+  const shopPhotos = uploaded.length
+    ? uploaded.slice(1)
+    : [photos.interior, photos.frameDisplay, photos.lensFitting, photos.repairCounter];
 
   return (
     <div className={hindi.variable}>
@@ -56,7 +64,7 @@ export default function HomePage() {
               {hours.label}
             </p>
           </div>
-          <PhotoFigure photo={photos.storefront} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 94vw" priority caption={false} />
+          <PhotoFigure photo={heroPhoto} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 94vw" priority caption={false} />
         </div>
       </section>
 
@@ -102,16 +110,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
-        <div className="container mx-auto">
-          <SectionHeader title="Dukaan ki photos" />
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
-            {[photos.interior, photos.frameDisplay, photos.lensFitting, photos.repairCounter].map((photo) => (
-              <PhotoFigure key={photo.caption} photo={photo} sizes="(min-width: 1280px) 292px, (min-width: 1024px) 23vw, 46vw" />
-            ))}
+      {shopPhotos.length > 0 && (
+        <section className="py-14 sm:py-20">
+          <div className="container mx-auto">
+            <SectionHeader title="Dukaan ki photos" />
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
+              {shopPhotos.map((photo) => (
+                <PhotoFigure key={photo.src.src} photo={photo} sizes="(min-width: 1280px) 292px, (min-width: 1024px) 23vw, 46vw" />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="border-t border-neutral-200/70 bg-white py-14 sm:py-20">
         <div className="container mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16">
