@@ -48,6 +48,10 @@ const schema = z.object({
   WHATSAPP_NOTIFY_TO: optionalString,
   WHATSAPP_API_VERSION: z.string().default('v21.0'),
 
+  // Optional: automatic photo descriptions in the admin panel
+  GEMINI_API_KEY: optionalString,
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
+
   REDIS_URL: optionalString,
   CACHE_TTL_SECONDS: z.coerce.number().int().min(0).default(300),
 

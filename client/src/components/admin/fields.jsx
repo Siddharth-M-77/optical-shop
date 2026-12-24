@@ -353,15 +353,15 @@ function Thumb({ img, onRemove, onAlt, main, autoAlt }) {
   );
 }
 
-function useUploader(folder, altBase) {
+function useUploader(folder, altBase, describe = false) {
   const [busy, setBusy] = useState(false);
   const upload = async (files) => {
     if (!files?.length) return [];
     setBusy(true);
     try {
-      const imgs = await uploadImages(files, { folder, alt: altBase });
+      const imgs = await uploadImages(files, { folder, alt: altBase, describe, onNotice: (msg) => toast.warning(msg) });
       toast.success(`${imgs.length} image${imgs.length > 1 ? 's' : ''} uploaded`);
-      return imgs.map((i) => ({ ...i, alt: altBase && altBase.length >= 5 ? altBase : '' }));
+      return imgs.map(({ aiAlt, ...i }) => ({ ...i, alt: aiAlt || (altBase && altBase.length >= 5 ? altBase : '') }));
     } catch (e) {
       toast.error(e.message);
       return [];
@@ -404,7 +404,7 @@ function UploadButton({ busy, multiple, onFiles, compact }) {
 }
 
 function SingleImage({ value, onChange, field, form }) {
-  const { busy, upload } = useUploader(field.folder, getIn(form, field.altFrom || 'name') || getIn(form, 'title'));
+  const { busy, upload } = useUploader(field.folder, getIn(form, field.altFrom || 'name') || getIn(form, 'title'), field.aiAlt);
   if (value?.url) {
     return (
       <div className="w-40">

@@ -331,7 +331,7 @@ export const RESOURCES = {
       {
         title: 'Photo',
         fields: [
-          { name: 'image', label: 'Image', type: 'image', folder: 'gallery', altFrom: 'caption', altFallback: galleryAlt, required: true, span: 2 },
+          { name: 'image', label: 'Image', type: 'image', folder: 'gallery', altFrom: 'caption', altFallback: galleryAlt, aiAlt: true, required: true, span: 2 },
           { name: 'caption', label: 'Caption', type: 'text' },
           {
             name: 'category',

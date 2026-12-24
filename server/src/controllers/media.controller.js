@@ -1,4 +1,5 @@
 import { Media } from '../models/index.js';
+import { describeImage } from '../services/ai.service.js';
 import { deleteImage, uploadImage } from '../services/storage.service.js';
 import ApiError from '../utils/ApiError.js';
 import ApiResponse from '../utils/ApiResponse.js';
@@ -7,7 +8,8 @@ import { buildListQuery, buildPagination } from '../utils/queryBuilder.js';
 import logger from '../utils/logger.js';
 
 /**
- * POST /admin/media — multipart "files" (multiple). Optional body: folder, alt
+ * POST /admin/media — multipart "files" (multiple). Optional body: folder, alt,
+ * describe=true (write alt text with Gemini, when GEMINI_API_KEY is set)
  * Images are compressed to WebP before storage.
  */
 export const uploadMedia = asyncHandler(async (req, res) => {
@@ -17,7 +19,17 @@ export const uploadMedia = asyncHandler(async (req, res) => {
   const folder = typeof req.body.folder === 'string' ? req.body.folder.slice(0, 50) : 'general';
   const alt = typeof req.body.alt === 'string' ? req.body.alt.trim().slice(0, 200) : '';
 
-  const results = await Promise.allSettled(files.map((f) => uploadImage(f.buffer, f.originalname, folder)));
+  const describe = req.body.describe === 'true';
+
+  const results = await Promise.allSettled(
+    files.map(async (f) => {
+      const [image, ai] = await Promise.all([
+        uploadImage(f.buffer, f.originalname, folder),
+        describe ? describeImage(f.buffer) : { alt: '', error: '' },
+      ]);
+      return { image, ai };
+    })
+  );
   const stored = [];
   const failed = [];
   results.forEach((r, i) => {
@@ -29,8 +41,12 @@ export const uploadMedia = asyncHandler(async (req, res) => {
   });
   if (!stored.length) throw ApiError.badRequest('None of the images could be processed', failed);
 
-  const docs = await Media.insertMany(stored.map((s) => ({ ...s, folder, alt, uploadedBy: req.user._id })));
-  return ApiResponse.created(res, { items: docs, failed }, `${docs.length} image(s) uploaded`);
+  const docs = await Media.insertMany(
+    stored.map(({ image, ai }) => ({ ...image, folder, alt: ai.alt || alt, uploadedBy: req.user._id }))
+  );
+  const items = docs.map((d, i) => ({ ...d.toObject(), aiAlt: stored[i].ai.alt }));
+  const aiError = stored.find((s) => s.ai.error)?.ai.error || '';
+  return ApiResponse.created(res, { items, failed, aiError }, `${docs.length} image(s) uploaded`);
 });
 
 /** GET /admin/media */

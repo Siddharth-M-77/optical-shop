@@ -89,18 +89,22 @@ export const auth = {
   changePassword: (body) => request('/auth/change-password', { method: 'POST', body }),
 };
 
-/** Uploads files to the media library; returns image objects ready for a model field. */
-export async function uploadImages(files, { folder = 'general', alt = '' } = {}) {
+/** Uploads files to the media library; returns image objects ready for a model field.
+ * With describe, Gemini writes the alt text (aiAlt); onNotice receives the reason if it could not. */
+export async function uploadImages(files, { folder = 'general', alt = '', describe = false, onNotice } = {}) {
   const form = new FormData();
   [...files].forEach((f) => form.append('files', f));
   form.append('folder', folder);
   if (alt) form.append('alt', alt);
+  if (describe) form.append('describe', 'true');
   const data = await request('/admin/media', { method: 'POST', form });
+  if (data?.aiError) onNotice?.(data.aiError);
   return (data?.items || []).map((m) => ({
     url: m.url,
-    alt: m.alt || alt || m.filename || 'Image',
+    alt: m.aiAlt || m.alt || alt || m.filename || 'Image',
     publicId: m.publicId,
     width: m.width,
     height: m.height,
+    aiAlt: m.aiAlt || '',
   }));
 }
