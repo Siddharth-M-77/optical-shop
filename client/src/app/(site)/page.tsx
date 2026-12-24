@@ -6,6 +6,7 @@ import SectionHeader from '@/components/common/SectionHeader';
 import ContactActions from '@/components/site/ContactActions';
 import PageCta from '@/components/site/PageCta';
 import PhotoFigure from '@/components/site/PhotoFigure';
+import PhotoSlider from '@/components/site/PhotoSlider';
 import ShopMap from '@/components/site/ShopMap';
 import { pageMetadata } from '@/lib/page-metadata';
 import { photos } from '@/lib/photos';
@@ -34,12 +35,9 @@ const serviceIcons: Record<ServiceKey, typeof Eye> = {
 export default async function HomePage() {
   const { name, nameHi, village, nearbyTown, district, address, hours, payments, parking } = siteConfig;
 
-  // Photos from the admin gallery replace the placeholders: the first one goes on top
+  // Photos from the admin gallery, shown in a slider at the top. Until there are any, placeholders are used.
   const uploaded = await getShopPhotos();
-  const heroPhoto = uploaded[0] ?? photos.storefront;
-  const shopPhotos = uploaded.length
-    ? uploaded.slice(1)
-    : [photos.interior, photos.frameDisplay, photos.lensFitting, photos.repairCounter];
+  const placeholders = [photos.interior, photos.frameDisplay, photos.lensFitting, photos.repairCounter];
 
   return (
     <div className={hindi.variable}>
@@ -64,7 +62,11 @@ export default async function HomePage() {
               {hours.label}
             </p>
           </div>
-          <PhotoFigure photo={heroPhoto} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 94vw" priority caption={false} />
+          {uploaded.length > 0 ? (
+            <PhotoSlider photos={uploaded} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 94vw" />
+          ) : (
+            <PhotoFigure photo={photos.storefront} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 94vw" priority caption={false} />
+          )}
         </div>
       </section>
 
@@ -110,12 +112,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {shopPhotos.length > 0 && (
+      {uploaded.length === 0 && (
         <section className="py-14 sm:py-20">
           <div className="container mx-auto">
             <SectionHeader title="Dukaan ki photos" />
             <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
-              {shopPhotos.map((photo) => (
+              {placeholders.map((photo) => (
                 <PhotoFigure key={photo.src.src} photo={photo} sizes="(min-width: 1280px) 292px, (min-width: 1024px) 23vw, 46vw" />
               ))}
             </div>

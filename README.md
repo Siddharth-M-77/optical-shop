@@ -44,7 +44,7 @@ GA4 receives `call_click`, `whatsapp_click` and `direction_click` with `page_pat
 
 ## Replacing photos
 
-The Home page shows the photos uploaded in the live admin panel (Admin > Gallery) and refreshes within about 5 minutes. The store photo with the lowest display order goes on top. Only photos uploaded on the live site are used, not ones uploaded from a local computer. Without any, the placeholder files below are shown.
+The Home page shows the photos uploaded in the live admin panel (Admin > Gallery) and refreshes within about 5 minutes. They appear in a slider (up to 9 photos), store photos first, in display order. Only photos uploaded on the live site are used, not ones uploaded from a local computer. Without any, the placeholder files below are shown.
 
 The other pages always use the files:
 

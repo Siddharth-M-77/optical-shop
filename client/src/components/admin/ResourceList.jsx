@@ -8,6 +8,7 @@ import { Plus, Search, Pencil, Trash2, ExternalLink, ChevronLeft, ChevronRight, 
 import { api } from '@/lib/admin-api';
 import { cn, formatPrice, formatDate } from '@/lib/utils';
 import { getIn } from './fields';
+import GalleryUpload from './GalleryUpload';
 import { PageHeader, EmptyState, StatusBadge } from './ui';
 
 function Cell({ col, row }) {
@@ -111,9 +112,12 @@ export default function ResourceList({ rkey, config }) {
         title={config.label}
         subtitle={`${pagination.total} ${pagination.total === 1 ? config.singular.toLowerCase() : config.label.toLowerCase()}`}
         action={
-          <Link href={`/admin/${rkey}/new`} className="btn-primary px-5 py-2.5">
-            <Plus className="h-4 w-4" /> Add {config.singular.toLowerCase()}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            {config.multiUpload && <GalleryUpload config={config} onDone={load} />}
+            <Link href={`/admin/${rkey}/new`} className="btn-primary px-5 py-2.5">
+              <Plus className="h-4 w-4" /> Add {config.singular.toLowerCase()}
+            </Link>
+          </div>
         }
       />
 

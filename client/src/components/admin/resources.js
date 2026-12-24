@@ -317,8 +317,9 @@ export const RESOURCES = {
   gallery: {
     label: 'Gallery',
     singular: 'Gallery photo',
+    multiUpload: true,
     endpoint: '/admin/gallery',
-    intro: 'Photos uploaded here from the live admin panel appear on the Home page within about 5 minutes. The photo with the lowest display order in the “Store” album is shown at the top.',
+    intro: 'Photos uploaded here from the live admin panel appear on the Home page within about 5 minutes. The photo with the lowest display order in the “Store” album comes first in the slider.',
     titleKey: 'caption',
     imageKey: 'image',
     columns: [
