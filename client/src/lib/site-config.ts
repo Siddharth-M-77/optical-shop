@@ -93,7 +93,7 @@ export const services: readonly {
   },
   {
     key: 'frames',
-    title: 'Naye frames',
+    title: 'New frames',
     text: 'Face shape, roz ke kaam aur comfort ke hisaab se apne liye sahi frame chunein.',
     href: '/frames',
     linkText: 'Frame chunne ki guide',
@@ -107,7 +107,7 @@ export const services: readonly {
   },
   {
     key: 'repair',
-    title: 'Chashma repair',
+    title: 'Glasses repair',
     text: 'Dheela screw, ghisa nose pad ya tedha frame? Photo bhejkar repair ke baare mein poochhein.',
     href: '/repair',
     linkText: 'Repair ke baare mein',

@@ -16,18 +16,18 @@ export const metadata = pageMetadata({
 });
 
 const problems = [
-  { icon: Bolt, title: 'Screw dheela ya gir gaya', text: 'Dandi hilti hai ya lens dheela lagta hai. Screw mil jaaye to use sambhal kar saath laayein.' },
-  { icon: Grip, title: 'Nose pad ghis gaya', text: 'Chashma naak par phisalta hai ya nishaan banata hai. Aksar nose pad dekhne se baat samajh aa jaati hai.' },
-  { icon: Rotate3d, title: 'Frame tedha ho gaya', text: 'Ek taraf upar, ek taraf neeche baithta hai. Ghar par mod kar seedha na karein, frame toot sakta hai.' },
-  { icon: Unlink, title: 'Dandi ya hinge toot gaya', text: 'Toote hue sabhi hisse saath laayein. Theek hoga ya nahi, yeh frame ke material aur tootne ki jagah par depend karta hai.' },
-  { icon: CircleDashed, title: 'Lens nikal gaya', text: 'Lens ko naram kapde mein lapet kar rakhein. Glue na lagaayein, usse lens par daag pad sakta hai.' },
-  { icon: Eraser, title: 'Lens par scratch', text: 'Scratch aam taur par saaf nahi hota. Aise mein naya lens lagwane ke baare mein poochhein.' },
+  { icon: Bolt, title: 'Loose or missing screw', text: 'Dandi hilti hai ya lens dheela lagta hai. Screw mil jaaye to use sambhal kar saath laayein.' },
+  { icon: Grip, title: 'Worn nose pads', text: 'Chashma naak par phisalta hai ya nishaan banata hai. Aksar nose pad dekhne se baat samajh aa jaati hai.' },
+  { icon: Rotate3d, title: 'Bent frame', text: 'Ek taraf upar, ek taraf neeche baithta hai. Ghar par mod kar seedha na karein, frame toot sakta hai.' },
+  { icon: Unlink, title: 'Broken arm or hinge', text: 'Toote hue sabhi hisse saath laayein. Theek hoga ya nahi, yeh frame ke material aur tootne ki jagah par depend karta hai.' },
+  { icon: CircleDashed, title: 'Lens came out', text: 'Lens ko naram kapde mein lapet kar rakhein. Glue na lagaayein, usse lens par daag pad sakta hai.' },
+  { icon: Eraser, title: 'Scratched lens', text: 'Scratch aam taur par saaf nahi hota. Aise mein naya lens lagwane ke baare mein poochhein.' },
 ];
 
 export default function RepairPage() {
   return (
     <>
-      <PageIntro crumb="Repair" path="/repair" title="Chashma toota ya dheela? Pehle dikha lein">
+      <PageIntro crumb="Repair" path="/repair" title="Glasses broken or loose? Show them to us first">
         <p>
           Har baar naya chashma lena zaroori nahi hota. Dikkat ki photo bhejein ya chashma dukaan par le aayein, dekh kar hi bataya ja sakta
           hai ki repair ho sakta hai ya nahi.
@@ -36,7 +36,7 @@ export default function RepairPage() {
 
       <section className="py-14 sm:py-20">
         <div className="container mx-auto">
-          <h2 data-reveal className="section-title">Aam dikkatein</h2>
+          <h2 data-reveal className="section-title">Common problems</h2>
           <div data-reveal-group className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {problems.map((p) => (
               <div key={p.title} className="card p-6">
@@ -52,7 +52,7 @@ export default function RepairPage() {
       <section className="border-y border-white/10 bg-coal-soft py-14 sm:py-20">
         <div className="container mx-auto grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 data-reveal className="section-title">Repair ke liye kaise poochhein</h2>
+            <h2 data-reveal className="section-title">How to ask about a repair</h2>
             <ol data-reveal-group className="mt-6 list-decimal space-y-3 pl-6 text-lg leading-relaxed text-paper/90 marker:font-semibold marker:text-gold-300">
               <li>Do photo lein: ek poore chashme ki, ek tooti jagah ki paas se.</li>
               <li>WhatsApp par bhejein aur likhein ki kya hua.</li>
@@ -74,7 +74,7 @@ export default function RepairPage() {
         </div>
       </section>
 
-      <PageCta title="Photo bhejein, repair ke baare mein poochhein">
+      <PageCta title="Send a photo and ask about a repair">
         WhatsApp kholte hi message likha milega. Bas chashme ki photo jod dein. Call karke bhi poochh sakte hain.
       </PageCta>
     </>

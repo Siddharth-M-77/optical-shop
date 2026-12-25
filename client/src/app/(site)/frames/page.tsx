@@ -16,24 +16,24 @@ export const metadata = pageMetadata({
 });
 
 const faceShapes = [
-  { icon: Circle, shape: 'Gol chehra', hint: 'Lambai aur chaudai lagbhag barabar', frame: 'Rectangle ya square frame chehre ko thoda lamba dikhata hai.' },
-  { icon: Square, shape: 'Chaukor chehra', hint: 'Chauda maatha aur saaf jawline', frame: 'Round ya oval frame seedhi lines ko halka karta hai.' },
-  { icon: Egg, shape: 'Oval chehra', hint: 'Lambai zyada, jawline gol', frame: 'Zyadatar shapes chalte hain. Bas frame chehre se zyada chauda na ho.' },
-  { icon: Heart, shape: 'Heart shape', hint: 'Chauda maatha, patli thodi', frame: 'Halka frame, patle rim ya neeche se chauda shape try karein.' },
-  { icon: RectangleVertical, shape: 'Lamba chehra', hint: 'Lambai chaudai se kaafi zyada', frame: 'Thoda gehra (upar se neeche bada) frame balance banata hai.' },
+  { icon: Circle, shape: 'Round face', hint: 'Lambai aur chaudai lagbhag barabar', frame: 'Rectangle ya square frame chehre ko thoda lamba dikhata hai.' },
+  { icon: Square, shape: 'Square face', hint: 'Chauda maatha aur saaf jawline', frame: 'Round ya oval frame seedhi lines ko halka karta hai.' },
+  { icon: Egg, shape: 'Oval face', hint: 'Lambai zyada, jawline gol', frame: 'Zyadatar shapes chalte hain. Bas frame chehre se zyada chauda na ho.' },
+  { icon: Heart, shape: 'Heart-shaped face', hint: 'Chauda maatha, patli thodi', frame: 'Halka frame, patle rim ya neeche se chauda shape try karein.' },
+  { icon: RectangleVertical, shape: 'Long face', hint: 'Lambai chaudai se kaafi zyada', frame: 'Thoda gehra (upar se neeche bada) frame balance banata hai.' },
 ];
 
 const uses = [
-  { icon: BookOpen, title: 'Padhai aur office', text: 'Halka frame lein jo ghanton tak naak par bhaari na lage. Lens ki height itni ho ki kitaab aur screen dono aaram se dikhein.' },
-  { icon: Sprout, title: 'Khet, dukaan ya bahar ka kaam', text: 'Mazboot full-rim frame lens ko charon taraf se pakadta hai. Pasine mein phisalne se bachne ke liye nose pad ki grip dekhein.' },
-  { icon: Bike, title: 'Bike ya scooter', text: 'Patli, seedhi temple (kaan wali dandi) helmet ke andar kam dabti hai. Helmet saath laakar try karna sabse achha hai.' },
-  { icon: Baby, title: 'Bachchon ke liye', text: 'Halka aur lacheela frame chunein, size chehre ke hisaab se ho. Bada frame yeh sochkar na lein ki baad mein fit ho jaayega.' },
+  { icon: BookOpen, title: 'Study and office', text: 'Halka frame lein jo ghanton tak naak par bhaari na lage. Lens ki height itni ho ki kitaab aur screen dono aaram se dikhein.' },
+  { icon: Sprout, title: 'Farm, shop or outdoor work', text: 'Mazboot full-rim frame lens ko charon taraf se pakadta hai. Pasine mein phisalne se bachne ke liye nose pad ki grip dekhein.' },
+  { icon: Bike, title: 'Bike or scooter', text: 'Patli, seedhi temple (kaan wali dandi) helmet ke andar kam dabti hai. Helmet saath laakar try karna sabse achha hai.' },
+  { icon: Baby, title: 'For children', text: 'Halka aur lacheela frame chunein, size chehre ke hisaab se ho. Bada frame yeh sochkar na lein ki baad mein fit ho jaayega.' },
 ];
 
 export default function FramesPage() {
   return (
     <>
-      <PageIntro crumb="Frames" path="/frames" title="Apne chehre aur kaam ke hisaab se frame chunein">
+      <PageIntro crumb="Frames" path="/frames" title="Choose a frame for your face and your work">
         <p>
           Achha frame woh hai jo chehre par theek baithe, roz ke kaam mein pareshan na kare aur aapko pasand aaye. Neeche ki baatein
           shuruaat ke liye hain. Aakhri faisla pehen kar dekhne ke baad hi karein.
@@ -42,7 +42,7 @@ export default function FramesPage() {
 
       <section className="py-14 sm:py-20">
         <div className="container mx-auto">
-          <h2 data-reveal className="section-title">Face shape ke hisaab se</h2>
+          <h2 data-reveal className="section-title">By face shape</h2>
           <p className="section-sub max-w-2xl">
             Baal peeche karke sheeshe mein dekhein ki chehre ka sabse chauda hissa kaun sa hai. Yeh sirf style ke sujhaav hain, niyam
             nahi.
@@ -66,7 +66,7 @@ export default function FramesPage() {
 
       <section className="border-y border-white/10 bg-coal-soft py-14 sm:py-20">
         <div className="container mx-auto">
-          <h2 data-reveal className="section-title">Roz ke kaam ke hisaab se</h2>
+          <h2 data-reveal className="section-title">By daily use</h2>
           <div data-reveal-group className="mt-10 grid gap-4 md:grid-cols-2">
             {uses.map((u) => (
               <div key={u.title} className="card p-6">
@@ -82,7 +82,7 @@ export default function FramesPage() {
       <section className="py-14 sm:py-20">
         <div className="container mx-auto grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 data-reveal className="section-title">Pehen kar yeh 5 cheezein check karein</h2>
+            <h2 data-reveal className="section-title">Check these 5 things when you try it on</h2>
             <ol data-reveal-group className="mt-6 list-decimal space-y-3 pl-6 text-lg leading-relaxed text-paper/90 marker:font-semibold marker:text-gold-300">
               <li>Sir neeche karein. Frame phisalna nahi chahiye.</li>
               <li>Naak par dono nose pad barabar baithein, ek taraf zor na pade.</li>
@@ -106,7 +106,7 @@ export default function FramesPage() {
         </div>
       </section>
 
-      <PageCta title="Kaun se frames available hain, dukaan se poochhein">
+      <PageCta title="Ask the shop which frames are available">
         {`Apni pasand ka shape ya kisi frame ki photo WhatsApp par bhejein. ${siteConfig.priceNote}.`}
       </PageCta>
     </>

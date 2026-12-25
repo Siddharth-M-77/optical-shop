@@ -17,7 +17,7 @@ export default function AboutPage() {
   const { name, village, nearbyTown, district, hours, payments, parking } = siteConfig;
   return (
     <>
-      <PageIntro crumb="About" path="/about" title={`${name} ke baare mein`}>
+      <PageIntro crumb="About" path="/about" title={`About ${name}`}>
         <p>
           {name} {village} ki ek chashme ki dukaan hai. Dukaan Banjariya Road par hai, {nearbyTown} sheher ke paas, {district} zile mein.
         </p>
@@ -26,7 +26,7 @@ export default function AboutPage() {
       <section className="py-14 sm:py-20">
         <div className="container mx-auto grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-4 text-lg leading-relaxed text-paper/90">
-            <h2 data-reveal className="section-title">Yahan kya hota hai</h2>
+            <h2 data-reveal className="section-title">What we do here</h2>
             <p>
               Chashme se jude zyadatar kaam ek hi jagah ho jaate hain. Neeche har service ka link hai, jahan uske baare mein thoda detail
               mein likha hai.
@@ -48,10 +48,10 @@ export default function AboutPage() {
 
       <section className="border-t border-white/10 bg-coal-soft py-14 sm:py-20">
         <div className="container mx-auto">
-          <h2 data-reveal className="section-title">Aane se pehle jaan lein</h2>
+          <h2 data-reveal className="section-title">Before you visit</h2>
           <dl data-reveal-group className="mt-10 grid gap-8 text-lg md:grid-cols-3">
             <div>
-              <dt className="font-semibold">Time</dt>
+              <dt className="font-semibold">Opening hours</dt>
               <dd className="mt-1 text-paper/90">
                 {hours.label}. {hours.note}, Sunday ko bhi.
               </dd>
@@ -71,7 +71,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <PageCta title="Dukaan se seedhe baat karein">
+      <PageCta title="Talk to the shop directly">
         Website par jo jaankari na mile, uske liye call ya WhatsApp karein.
       </PageCta>
     </>

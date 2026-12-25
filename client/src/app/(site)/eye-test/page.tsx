@@ -15,16 +15,16 @@ export const metadata = pageMetadata({
 });
 
 const bring = [
-  { icon: Glasses, title: 'Purana chashma', text: 'Jo abhi pehente hain, aur padhne wala alag hai to woh bhi.' },
-  { icon: FileText, title: 'Purana parcha', text: 'Pichhle test ka number likha ho to saath laayein. Phone mein photo bhi chalegi.' },
-  { icon: Eye, title: 'Contact lens ki jaankari', text: 'Pehente hain to dibba laayein, aur phone par poochh lein ki test se pehle lens utaarna hai ya nahi.' },
-  { icon: CircleQuestionMark, title: 'Apne sawaal', text: 'Kab dikkat hoti hai, likh lein: padhte waqt, raat mein, mobile par ya gaadi chalate waqt.' },
+  { icon: Glasses, title: 'Your old glasses', text: 'Jo abhi pehente hain, aur padhne wala alag hai to woh bhi.' },
+  { icon: FileText, title: 'Your old prescription', text: 'Pichhle test ka number likha ho to saath laayein. Phone mein photo bhi chalegi.' },
+  { icon: Eye, title: 'Contact lens details', text: 'Pehente hain to dibba laayein, aur phone par poochh lein ki test se pehle lens utaarna hai ya nahi.' },
+  { icon: CircleQuestionMark, title: 'Your questions', text: 'Kab dikkat hoti hai, likh lein: padhte waqt, raat mein, mobile par ya gaadi chalate waqt.' },
 ];
 
 export default function EyeTestPage() {
   return (
     <>
-      <PageIntro crumb="Eye Test" path="/eye-test" title="Eye test ke liye aane se pehle">
+      <PageIntro crumb="Eye Test" path="/eye-test" title="Before you come for an eye test">
         <p>
           {siteConfig.name} mein chashme ke number ke liye eye test hota hai. Thodi taiyari karke aayenge to apni zaroorat samjhana aasaan
           hoga.
@@ -33,7 +33,7 @@ export default function EyeTestPage() {
 
       <section className="py-14 sm:py-20">
         <div className="container mx-auto">
-          <h2 data-reveal className="section-title">Kya saath laayein</h2>
+          <h2 data-reveal className="section-title">What to bring</h2>
           <dl data-reveal-group className="mt-10 grid gap-4 sm:grid-cols-2">
             {bring.map((b) => (
               <div key={b.title} className="card p-6">
@@ -51,7 +51,7 @@ export default function EyeTestPage() {
       <section className="border-y border-white/10 bg-coal-soft py-14 sm:py-20">
         <div className="container mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 data-reveal className="section-title">Time kaise poochhein</h2>
+            <h2 data-reveal className="section-title">How to ask for a time</h2>
             <ol data-reveal-group className="mt-6 list-decimal space-y-3 pl-6 text-lg leading-relaxed text-paper/90 marker:font-semibold marker:text-gold-300">
               <li>Call karein ya WhatsApp par likhein ki eye test karwana hai.</li>
               <li>Batayein kiske liye hai: aap, bachcha ya ghar ke koi bade.</li>
@@ -60,7 +60,7 @@ export default function EyeTestPage() {
             <ContactActions location="eye_test_steps" className="mt-8" />
           </div>
           <div>
-            <h2 data-reveal className="section-title">Yeh baat zaroor yaad rakhein</h2>
+            <h2 data-reveal className="section-title">Please keep this in mind</h2>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-paper/90">
               <p>
                 Dukaan ka eye test chashme ka number jaanne ke liye hai. Yeh doctor ki jaanch ki jagah nahi leta.
@@ -85,7 +85,7 @@ export default function EyeTestPage() {
         </div>
       </section>
 
-      <PageCta title="Aane se pehle ek baar poochh lein">
+      <PageCta title="Check with us before you come">
         {`Dukaan ${siteConfig.village} mein Banjariya Road par hai. Call ya WhatsApp par time confirm karke aayein.`}
       </PageCta>
     </>

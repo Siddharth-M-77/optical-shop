@@ -83,7 +83,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {uploaded.length > 0 && <PhotoWall scatter title="Dukaan ko andar se dekhein" photos={uploaded.slice(0, SCATTER_PHOTOS)} />}
+      {uploaded.length > 0 && <PhotoWall scatter title="Take a look inside our shop" photos={uploaded.slice(0, SCATTER_PHOTOS)} />}
 
       <div aria-hidden="true" className="select-none overflow-hidden border-y border-white/10 bg-coal-soft py-6">
         {[-1, 1].map((direction) => (
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <section className="py-20 sm:py-32">
         <div className="container mx-auto">
           <h2 data-reveal className="section-title text-balance">
-            Baghauli mein aapke chashme ki dukaan
+            Your local optical shop in Baghauli
           </h2>
           <Words className="mt-8 max-w-5xl text-2xl font-semibold leading-snug sm:text-4xl sm:leading-snug">
             {`${name} ${village} mein Banjariya Road par hai. ${nearbyTown} aur ${district} zile ke aas-paas ke gaon se aane wale log yahan naya chashma banwane, lens badalwane ya purana chashma theek karwane aa sakte hain.`}
@@ -122,7 +122,7 @@ export default async function HomePage() {
 
       <section className="border-t border-white/10 bg-coal-soft py-14 sm:py-20">
         <div className="container mx-auto">
-          <SectionHeader dark title="Dukaan par kya-kya hota hai" subtitle={siteConfig.priceNote} />
+          <SectionHeader dark title="What we do at the shop" subtitle={siteConfig.priceNote} />
           <ul data-stack className="space-y-6">
             {services.map((s, i) => {
               const Icon = serviceIcons[s.key];
@@ -149,12 +149,12 @@ export default async function HomePage() {
 
       <LensDemo />
 
-      {uploaded.length > SCATTER_PHOTOS && <PhotoWall title="Dukaan ki aur photos" photos={uploaded.slice(SCATTER_PHOTOS)} />}
+      {uploaded.length > SCATTER_PHOTOS && <PhotoWall title="More photos of the shop" photos={uploaded.slice(SCATTER_PHOTOS)} />}
 
       {uploaded.length === 0 && (
         <section className="py-14 sm:py-20">
           <div className="container mx-auto">
-            <SectionHeader dark title="Dukaan ki photos" />
+            <SectionHeader dark title="Photos of the shop" />
             <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
               {placeholders.map((photo) => (
                 <PhotoFigure key={photo.src.src} photo={photo} sizes="(min-width: 1280px) 292px, (min-width: 1024px) 23vw, 46vw" />
@@ -167,11 +167,11 @@ export default async function HomePage() {
       <section className="py-14 sm:py-24">
         <div className="container mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 data-reveal className="section-title">Time aur pata</h2>
+            <h2 data-reveal className="section-title">Hours and address</h2>
             <dl data-reveal-group className="mt-8 space-y-6 text-lg">
               {[
-                { icon: Clock, term: 'Khulne ka time', value: `${hours.label}. ${hours.note}.` },
-                { icon: MapPin, term: 'Pata', value: address.full },
+                { icon: Clock, term: 'Opening hours', value: `${hours.label}. ${hours.note}.` },
+                { icon: MapPin, term: 'Address', value: address.full },
                 { icon: CreditCard, term: 'Payment', value: payments.join(', ') },
                 { icon: ParkingCircle, term: 'Parking', value: parking },
               ].map(({ icon: Icon, term, value }) => (
@@ -190,7 +190,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <PageCta title="Chashme se juda koi sawaal hai?">
+      <PageCta title="Have a question about your glasses?">
         Frame, lens, eye test ya repair, jo bhi poochhna ho, dukaan ke time par call karein ya WhatsApp par message chhod dein.
       </PageCta>
     </div>

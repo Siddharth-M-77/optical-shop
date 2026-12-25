@@ -55,7 +55,7 @@ export default function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <h2 className={heading}>Dukaan ka time</h2>
+          <h2 className={heading}>Opening hours</h2>
           <p className="flex items-start gap-3 py-2">
             <Clock className={`mt-0.5 ${icon}`} aria-hidden="true" />
             <span>

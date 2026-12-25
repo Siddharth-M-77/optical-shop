@@ -21,7 +21,7 @@ export default function LensDemo() {
       <div className="sticky top-0 flex min-h-[100svh] items-center overflow-hidden pb-20 pt-24 md:pb-8">
         <div className="container mx-auto grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="section-title text-balance">Dhundhla se saaf tak</h2>
+            <h2 className="section-title text-balance">From blurry to clear</h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/90">
               Yeh sirf ek animation hai, eye test nahi. Chashme ka number jaanne ke liye dukaan par aayein.
             </p>

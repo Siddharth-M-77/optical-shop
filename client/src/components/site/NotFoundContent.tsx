@@ -10,7 +10,7 @@ export default function NotFoundContent() {
       {cmsEnabled && <NotFoundTracker />}
       <div className="card w-full max-w-xl p-8 text-center sm:p-12">
         <Glasses className="mx-auto mb-6 h-12 w-12 text-primary" strokeWidth={1.5} aria-hidden="true" />
-        <h1 className="font-heading text-3xl font-medium sm:text-4xl">Yeh page nahi mila (404)</h1>
+        <h1 className="font-heading text-3xl font-medium sm:text-4xl">Page not found (404)</h1>
         <p className="mt-4 text-neutral-700">
           Link purana ya galat ho sakta hai. Home page par jaayein, ya seedhe dukaan par call karke poochh lein.
         </p>

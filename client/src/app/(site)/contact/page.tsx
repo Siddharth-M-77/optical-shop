@@ -33,7 +33,7 @@ export default function ContactPage() {
   const { name, village, nearbyTown, address, phone, hours, payments, parking } = siteConfig;
   return (
     <>
-      <PageIntro crumb="Contact" path="/contact" title="Dukaan ka pata, phone aur raasta">
+      <PageIntro crumb="Contact" path="/contact" title="Address, phone and directions">
         <p>
           Dukaan {village} mein hai, {nearbyTown} sheher mein nahi. Pehli baar aa rahe hain to neeche ke button se Google Maps par raasta
           khol lein.
@@ -46,7 +46,7 @@ export default function ContactPage() {
           <div>
             <h2 data-reveal className="section-title">{name}</h2>
             <dl data-reveal-group className="mt-6 divide-y divide-white/10 border-y border-white/10 text-lg">
-              <Row icon={MapPin} term="Pata">
+              <Row icon={MapPin} term="Address">
                 {address.full}
               </Row>
               <Row icon={Phone} term="Phone">
@@ -54,7 +54,7 @@ export default function ContactPage() {
                   {phone.display}
                 </TrackedLink>
               </Row>
-              <Row icon={Clock} term="Khulne ka time">
+              <Row icon={Clock} term="Opening hours">
                 {hours.label}. {hours.note}.
               </Row>
               <Row icon={CreditCard} term="Payment">
@@ -66,7 +66,7 @@ export default function ContactPage() {
             </dl>
           </div>
           <div>
-            <h2 data-reveal className="section-title mb-6">Map par dekhein</h2>
+            <h2 data-reveal className="section-title mb-6">Find us on the map</h2>
             <ShopMap location="contact_map" />
           </div>
         </div>
