@@ -114,7 +114,7 @@
 
 /* Photo scene while the scroll script runs (data-on). Without it the photos are normal rows. */
 [data-scatter][data-on] .scatter-stage {
-  position: sticky; top: 0; height: 100svh; max-width: none; padding: 0; --shift: 4px; --size: 68svh; --limit: 86vw;
+  position: sticky; top: 0; height: 100svh; max-width: none; padding: 0; --shift: 4px; --size: calc(100svh - 168px); --limit: 86vw;
 }
 [data-scatter][data-on] h2 {
   position: absolute; inset: 0; display: grid; place-content: center; padding: 0 1rem; text-align: center;
@@ -124,10 +124,10 @@
 [data-scatter][data-on] li {
   --w: min(calc(var(--size) * var(--ratio)), var(--limit));
   position: absolute; left: 50%; top: calc(50% + var(--shift));
-  width: var(--w); max-width: none !important; translate: -50% -50%; will-change: transform;
+  width: var(--w); max-width: none !important; will-change: transform;
 }
 @media (min-width: 768px) {
-  [data-scatter][data-on] .scatter-stage { --shift: 36px; --size: 76svh; --limit: 80vw; }
+  [data-scatter][data-on] .scatter-stage { --shift: 36px; --size: 72svh; --limit: 80vw; }
 }
 
 /*

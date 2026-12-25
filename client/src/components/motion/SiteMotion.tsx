@@ -55,14 +55,14 @@ type Trigger = typeof import('gsap/ScrollTrigger').ScrollTrigger;
 type Locomotive = typeof import('locomotive-scroll').default;
 
 const HEADER = 72;
-/** Where each photo first appears, measured from the middle of the screen (1 = full width or height). */
+/** Photo scene: where a photo appears and where it settles, from the middle of the screen (1 = full width or height). */
 const SPOTS = [
-  { x: -0.3, y: -0.26 }, // top left
-  { x: 0.3, y: 0.26 }, // bottom right
-  { x: 0, y: -0.3 }, // top middle
-  { x: -0.3, y: 0.26 }, // bottom left
-  { x: 0.3, y: -0.26 }, // top right
-  { x: 0, y: 0 }, // middle
+  { from: [-0.42, -0.36], rest: [-0.2, -0.05] }, // top left
+  { from: [0.42, 0.36], rest: [0.2, 0.05] }, // bottom right
+  { from: [0, -0.42], rest: [0, 0] }, // top middle
+  { from: [-0.42, 0.36], rest: [-0.2, 0.05] }, // bottom left
+  { from: [0.42, -0.36], rest: [0.2, -0.05] }, // top right
+  { from: [0, 0.42], rest: [0, 0] }, // bottom middle
 ];
 const all = (selector: string, root: ParentNode = document) => Array.from(root.querySelectorAll<HTMLElement>(selector));
 const belowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
@@ -102,7 +102,10 @@ function start(gsap: Gsap, ScrollTrigger: Trigger, LocomotiveScroll: Locomotive)
 
     all('[data-scatter]').forEach((section) => {
       const cards = all('li', section);
-      const size = () => (section.style.height = `${window.innerHeight * (1.4 + cards.length * 0.75)}px`);
+      const stage = section.querySelector<HTMLElement>('.scatter-stage')!;
+      const phone = window.innerWidth < 768;
+      const bars = HEADER + (phone ? 64 : 0); // header, and the Call / WhatsApp bar on phones
+      const size = () => (section.style.height = `${window.innerHeight * (1.4 + cards.length * (phone ? 1 : 0.95))}px`);
       section.dataset.on = '';
       size();
       ScrollTrigger.addEventListener('refreshInit', size);
@@ -115,22 +118,47 @@ function start(gsap: Gsap, ScrollTrigger: Trigger, LocomotiveScroll: Locomotive)
       // Load the photos shortly before they are needed: off-screen lazy images would pop in late
       ScrollTrigger.create({ trigger: section, start: 'top 200%', once: true, onEnter: () => all('img', section).forEach((img) => ((img as HTMLImageElement).loading = 'eager')) });
 
-      const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 55%', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } });
-      timeline.to(section.querySelector('h2'), { autoAlpha: 0, scale: 1.6, duration: 0.6, ease: 'power1.in' }, 0.35);
+      // Starts once the section fills the screen, so no photo is ever seen half way in.
+      // On touch screens the scroll then settles on the next whole photo in the direction of the swipe.
+      const touch = window.matchMedia('(pointer: coarse)').matches;
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: phone ? 0.3 : 0.6,
+          invalidateOnRefresh: true,
+          ...(touch && { snap: { snapTo: 'labelsDirectional', duration: { min: 0.2, max: 0.5 }, delay: 0.08, ease: 'power1.inOut' } }),
+        },
+      });
+      timeline.addLabel('title', 0).to(section.querySelector('h2'), { autoAlpha: 0, scale: 1.6, duration: 0.6, ease: 'power1.in' }, 0.2);
       cards.forEach((card, i) => {
-        const spot = SPOTS[i % SPOTS.length];
-        card.style.zIndex = String(cards.length - i); // the photo zooming past is in front of the next one
+        const { from, rest } = SPOTS[i % SPOTS.length];
+        const at = 0.3 + i * 1.5;
+        // A settled photo is always completely on screen; phones have no room beside it
+        const restX = () => {
+          const room = Math.max(0, (window.innerWidth - card.offsetWidth) / 2 - 16);
+          return phone ? 0 : gsap.utils.clamp(-room, room, rest[0] * window.innerWidth);
+        };
+        const restY = () => {
+          const room = Math.max(0, (stage.clientHeight - bars - card.offsetHeight) / 2 - 12);
+          return phone ? 0 : gsap.utils.clamp(-room, room, rest[1] * window.innerHeight);
+        };
+        // Centred with xPercent/yPercent: GSAP removes the CSS translate property from what it animates
+        gsap.set(card, { xPercent: -50, yPercent: -50, transformPerspective: 1100, zIndex: cards.length - i });
         timeline.fromTo(
           card,
-          { x: () => spot.x * window.innerWidth, y: () => spot.y * window.innerHeight, scale: 0.06, rotation: spot.x * 40 },
-          { x: 0, y: 0, scale: 1, rotation: 0, duration: 1, ease: 'power1.inOut' },
-          i
+          { x: () => from[0] * window.innerWidth, y: () => from[1] * window.innerHeight, scale: 0.08, rotation: from[0] * 50, rotationY: from[0] * -150, rotationX: from[0] ? 0 : from[1] * 130 },
+          { x: restX, y: restY, scale: 1, rotation: 0, rotationY: 0, rotationX: 0, duration: 1, ease: 'power2.inOut' },
+          at
         );
-        timeline.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'none' }, i);
-        // Whole photo stays readable for a moment, then it zooms past the visitor. The last one stays.
-        if (i < cards.length - 1) timeline.to(card, { scale: 2.6, autoAlpha: 0, duration: 0.6, ease: 'power2.in' }, i + 1.3);
+        timeline.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'none' }, at).addLabel(`photo${i}`, at + 1.25);
+        // The whole photo rests for a moment, then zooms past the visitor. The last one stays.
+        if (i < cards.length - 1) {
+          timeline.to(card, { x: () => restX() * 2.6, y: () => restY() * 2, scale: phone ? 1.5 : 2.6, rotation: from[0] * -14, autoAlpha: 0, duration: phone ? 0.35 : 0.55, ease: phone ? 'power1.in' : 'power2.in' }, at + 1.5);
+        }
       });
-      timeline.to({}, { duration: 0.6 });
+      timeline.to({}, { duration: 0.5 }).addLabel('end');
     });
 
     all('[data-lens]').forEach((section) => {
