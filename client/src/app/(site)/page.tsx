@@ -13,7 +13,6 @@ import LensDemo from '@/components/site/LensDemo';
 import PageCta from '@/components/site/PageCta';
 import PhotoFigure from '@/components/site/PhotoFigure';
 import PhotoWall from '@/components/site/PhotoWall';
-import ScrollGallery from '@/components/site/ScrollGallery';
 import ShopMap from '@/components/site/ShopMap';
 import { pageMetadata } from '@/lib/page-metadata';
 import { photos } from '@/lib/photos';
@@ -39,8 +38,8 @@ const serviceIcons: Record<ServiceKey, typeof Eye> = {
   delivery: Truck,
 };
 
-/** The sideways gallery stays short; the photo wall further down shows every photo. */
-const SLIDING_PHOTOS = 12;
+/** More than this would make the scroll scene endless. The rest go to a photo wall further down. */
+const SCATTER_PHOTOS = 24;
 
 export default async function HomePage() {
   const { name, nameHi, village, nearbyTown, district, address, hours, payments, parking } = siteConfig;
@@ -84,7 +83,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {uploaded.length > 0 && <ScrollGallery photos={uploaded.slice(0, SLIDING_PHOTOS)} />}
+      {uploaded.length > 0 && <PhotoWall scatter title="Dukaan ko andar se dekhein" photos={uploaded.slice(0, SCATTER_PHOTOS)} />}
 
       <div aria-hidden="true" className="select-none overflow-hidden border-y border-white/10 bg-coal-soft py-6">
         {[-1, 1].map((direction) => (
@@ -150,7 +149,7 @@ export default async function HomePage() {
 
       <LensDemo />
 
-      {uploaded.length > 0 && <PhotoWall photos={uploaded} />}
+      {uploaded.length > SCATTER_PHOTOS && <PhotoWall title="Dukaan ki aur photos" photos={uploaded.slice(SCATTER_PHOTOS)} />}
 
       {uploaded.length === 0 && (
         <section className="py-14 sm:py-20">

@@ -2,25 +2,26 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import type { Photo } from '@/lib/photos';
 
+type Props = { photos: Photo[]; title: string; scatter?: boolean };
+
 /**
- * All photos from Admin > Gallery in rows. Each keeps its own shape, so nothing is cropped,
- * and flies into place on scroll (data-fly, see SiteMotion).
+ * Photos from Admin > Gallery in rows. Each keeps its own shape, so nothing is cropped.
+ * On scroll they fly into their row (data-fly), or with `scatter` the section stays on screen while
+ * photos arrive at its top, bottom and middle (data-scatter). See SiteMotion and globals.css.
  */
-export default function PhotoWall({ photos }: { photos: Photo[] }) {
+export default function PhotoWall({ photos, title, scatter = false }: Props) {
   return (
-    <section aria-labelledby="photo-wall-title" className="glow-bg overflow-hidden py-14 sm:py-24">
-      <div className="container mx-auto">
-        <h2 id="photo-wall-title" data-reveal className="section-title">
-          Dukaan ki saari photos
-        </h2>
+    <section data-scatter={scatter || undefined} aria-label={title} className="glow-bg">
+      <div className="scatter-stage container mx-auto overflow-hidden py-14 sm:py-24">
+        <h2 className="section-title">{title}</h2>
         <ul className="mt-10 flex flex-wrap items-start justify-center gap-3 [--row:15rem] sm:gap-5 sm:[--row:20rem] lg:[--row:25rem]">
           {photos.map(({ src, alt, caption }) => {
             const ratio = src.width / src.height;
             const width = `calc(var(--row) * ${ratio.toFixed(3)})`;
             const style: CSSProperties = { flex: `${ratio.toFixed(3)} 1 ${width}`, maxWidth: `min(100%, ${width} * 1.25)`, aspectRatio: ratio };
             return (
-              <li key={src.src} data-fly style={style}>
-                <figure className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-coal-card sm:rounded-3xl">
+              <li key={src.src} data-fly={!scatter || undefined} style={{ ...style, '--ratio': ratio } as CSSProperties}>
+                <figure className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-coal-card sm:rounded-3xl sm:shadow-2xl">
                   <Image
                     src={src.src}
                     alt={alt}
