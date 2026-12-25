@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { CircleQuestionMark, Eye, FileText, Glasses } from 'lucide-react';
+import IconBadge from '@/components/site/IconBadge';
 import PageCta from '@/components/site/PageCta';
 import PageIntro from '@/components/site/PageIntro';
 import ContactActions from '@/components/site/ContactActions';
@@ -13,10 +15,10 @@ export const metadata = pageMetadata({
 });
 
 const bring = [
-  { title: 'Purana chashma', text: 'Jo abhi pehente hain, aur padhne wala alag hai to woh bhi.' },
-  { title: 'Purana parcha', text: 'Pichhle test ka number likha ho to saath laayein. Phone mein photo bhi chalegi.' },
-  { title: 'Contact lens ki jaankari', text: 'Pehente hain to dibba laayein, aur phone par poochh lein ki test se pehle lens utaarna hai ya nahi.' },
-  { title: 'Apne sawaal', text: 'Kab dikkat hoti hai, likh lein: padhte waqt, raat mein, mobile par ya gaadi chalate waqt.' },
+  { icon: Glasses, title: 'Purana chashma', text: 'Jo abhi pehente hain, aur padhne wala alag hai to woh bhi.' },
+  { icon: FileText, title: 'Purana parcha', text: 'Pichhle test ka number likha ho to saath laayein. Phone mein photo bhi chalegi.' },
+  { icon: Eye, title: 'Contact lens ki jaankari', text: 'Pehente hain to dibba laayein, aur phone par poochh lein ki test se pehle lens utaarna hai ya nahi.' },
+  { icon: CircleQuestionMark, title: 'Apne sawaal', text: 'Kab dikkat hoti hai, likh lein: padhte waqt, raat mein, mobile par ya gaadi chalate waqt.' },
 ];
 
 export default function EyeTestPage() {
@@ -31,23 +33,26 @@ export default function EyeTestPage() {
 
       <section className="py-14 sm:py-20">
         <div className="container mx-auto">
-          <h2 className="section-title">Kya saath laayein</h2>
-          <dl className="mt-10 grid gap-4 sm:grid-cols-2">
+          <h2 data-reveal className="section-title">Kya saath laayein</h2>
+          <dl data-reveal-group className="mt-10 grid gap-4 sm:grid-cols-2">
             {bring.map((b) => (
               <div key={b.title} className="card p-6">
-                <dt className="font-heading text-2xl font-medium">{b.title}</dt>
-                <dd className="mt-2 leading-relaxed text-neutral-700">{b.text}</dd>
+                <dt className="space-y-4 text-2xl font-bold">
+                  <IconBadge icon={b.icon} />
+                  <span className="block">{b.title}</span>
+                </dt>
+                <dd className="mt-2 leading-relaxed text-paper/90">{b.text}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="border-y border-neutral-200/70 bg-white py-14 sm:py-20">
+      <section className="border-y border-white/10 bg-coal-soft py-14 sm:py-20">
         <div className="container mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="section-title">Time kaise poochhein</h2>
-            <ol className="mt-6 list-decimal space-y-3 pl-6 text-lg leading-relaxed text-neutral-700 marker:font-semibold marker:text-gold-700">
+            <h2 data-reveal className="section-title">Time kaise poochhein</h2>
+            <ol data-reveal-group className="mt-6 list-decimal space-y-3 pl-6 text-lg leading-relaxed text-paper/90 marker:font-semibold marker:text-gold-300">
               <li>Call karein ya WhatsApp par likhein ki eye test karwana hai.</li>
               <li>Batayein kiske liye hai: aap, bachcha ya ghar ke koi bade.</li>
               <li>Poochh lein ki kis time aana sahi rahega aur charge kya hai.</li>
@@ -55,8 +60,8 @@ export default function EyeTestPage() {
             <ContactActions location="eye_test_steps" className="mt-8" />
           </div>
           <div>
-            <h2 className="section-title">Yeh baat zaroor yaad rakhein</h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-neutral-700">
+            <h2 data-reveal className="section-title">Yeh baat zaroor yaad rakhein</h2>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed text-paper/90">
               <p>
                 Dukaan ka eye test chashme ka number jaanne ke liye hai. Yeh doctor ki jaanch ki jagah nahi leta.
               </p>

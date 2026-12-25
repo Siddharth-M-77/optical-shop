@@ -20,7 +20,7 @@ export default function FloatingContact() {
 
       <nav
         aria-label="Call ya WhatsApp"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-ink pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-coal pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <div className="grid h-16 grid-cols-2 gap-2 p-2">
           <TrackedLink kind="call" location="sticky_bar" className="flex items-center justify-center gap-2 rounded-xl bg-gold-300 font-semibold text-ink">

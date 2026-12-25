@@ -8,7 +8,13 @@ type GalleryItem = {
 };
 
 const REFRESH_SECONDS = 300;
-const MAX_PHOTOS = 9;
+const MAX_PHOTOS = 200; // the API's own limit
+
+/**
+ * The same WhatsApp photo uploaded twice differs only in the random suffix of its file name.
+ * Other names ("image.jpg" from a phone) can belong to different photos, so those are never merged.
+ */
+const photoKey = (url: string) => (/\/whatsapp-image-/.test(url) ? url.replace(/-[0-9a-f]{8}(\.\w+)$/, '$1') : url);
 
 /**
  * Photos uploaded in Admin > Gallery, store photos first, then by display order.
@@ -27,6 +33,7 @@ export async function getShopPhotos(): Promise<Photo[]> {
     const items: GalleryItem[] = (await res.json())?.data ?? [];
     return items
       .filter((item) => item.image?.url?.startsWith(`${siteConfig.url}/uploads/`))
+      .filter((item, i, list) => list.findIndex((other) => photoKey(other.image!.url!) === photoKey(item.image!.url!)) === i)
       .sort((a, b) => Number(b.category === 'store') - Number(a.category === 'store'))
       .slice(0, MAX_PHOTOS)
       .map(({ image, caption }) => ({

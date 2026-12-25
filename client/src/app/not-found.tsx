@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <SiteChrome>
+    <SiteChrome dark>
       <NotFoundContent />
     </SiteChrome>
   );

@@ -22,9 +22,9 @@ export const metadata = pageMetadata({
 function Row({ icon: Icon, term, children }: { icon: LucideIcon; term: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[auto_1fr] gap-x-4 py-5">
-      <Icon className="row-span-2 mt-1 h-6 w-6 text-gold-700" strokeWidth={1.75} aria-hidden="true" />
+      <Icon className="row-span-2 mt-1 h-6 w-6 text-gold-300" strokeWidth={1.75} aria-hidden="true" />
       <dt className="font-semibold">{term}</dt>
-      <dd className="text-neutral-700">{children}</dd>
+      <dd className="text-paper/90">{children}</dd>
     </div>
   );
 }
@@ -44,8 +44,8 @@ export default function ContactPage() {
       <section className="py-14 sm:py-20">
         <div className="container mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="section-title">{name}</h2>
-            <dl className="mt-6 divide-y divide-neutral-200 border-y border-neutral-200 text-lg">
+            <h2 data-reveal className="section-title">{name}</h2>
+            <dl data-reveal-group className="mt-6 divide-y divide-white/10 border-y border-white/10 text-lg">
               <Row icon={MapPin} term="Pata">
                 {address.full}
               </Row>
@@ -66,7 +66,7 @@ export default function ContactPage() {
             </dl>
           </div>
           <div>
-            <h2 className="section-title mb-6">Map par dekhein</h2>
+            <h2 data-reveal className="section-title mb-6">Map par dekhein</h2>
             <ShopMap location="contact_map" />
           </div>
         </div>

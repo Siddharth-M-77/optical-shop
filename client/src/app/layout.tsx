@@ -1,12 +1,11 @@
 import '@/styles/globals.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Fraunces, Manrope } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import { getSettings } from '@/lib/api';
 import { cmsEnabled, siteConfig } from '@/lib/site-config';
 import { hexToRgbTriplet } from '@/lib/utils';
 
-const fontHeading = Fraunces({ subsets: ['latin'], variable: '--font-heading', display: 'swap', axes: ['opsz'] });
 const fontSans = Manrope({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 const gscToken = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
@@ -22,7 +21,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover', // lets the sticky bar use env(safe-area-inset-bottom)
-  themeColor: '#0e1424',
+  themeColor: '#0c0b09',
 };
 
 /** Brand colours picked in the admin panel. Without the CMS, globals.css supplies the defaults. */
@@ -42,8 +41,9 @@ async function ThemeOverrides() {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // Website text is Hinglish: Hindi written in Latin script
-    <html lang="hi-Latn" className={`${fontHeading.variable} ${fontSans.variable}`}>
+    // Website text is Hinglish: Hindi written in Latin script.
+    // suppressHydrationWarning: the intro script sets data-intro here before React starts.
+    <html lang="hi-Latn" className={fontSans.variable} suppressHydrationWarning>
       <head>
         <ThemeOverrides />
       </head>

@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/site-config';
 /** Lazy-loaded map. The directions link stays visible in case the embed fails to load. */
 export default function ShopMap({ location }: { location: string }) {
   return (
-    <div className="card overflow-hidden">
+    <div data-reveal className="card overflow-hidden">
       <iframe
         src={siteConfig.maps.embed}
         title={`Google Map par ${siteConfig.name}, ${siteConfig.village}`}

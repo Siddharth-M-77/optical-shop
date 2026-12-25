@@ -171,6 +171,14 @@ pm2 restart maddheshiya-web
 
 If `.next.previous` is missing, run `npm run build` instead of the `rm`/`mv` line. Run `git checkout main` before the next update. Logs: `pm2 logs maddheshiya-web` and `/var/log/nginx/error.log`.
 
+## Scroll animations
+
+- `client/src/components/motion/SiteMotion.tsx` runs Locomotive Scroll and GSAP ScrollTrigger. Sections opt in with the `data-*` attributes listed at the top of that file.
+- `client/src/components/motion/glasses-scene.ts` is the three.js glasses on the home page.
+- `client/src/components/motion/Intro.tsx` is the opening animation, shown once per browser session. To remove it, delete `<Intro />` from `client/src/app/(site)/layout.tsx`.
+- The scripts load after the page is ready. Visitors with "reduce motion" switched on, or without JavaScript or WebGL, get the same content without animation.
+- Photos from Admin > Gallery appear on the home page automatically: the first 12 in the sideways gallery, all of them (up to 200) in the photo wall.
+
 ## Optional CMS
 
 The repository also has an admin panel (`/admin`) and pages for products, brands, services, blog, FAQ, gallery, reviews and booking. They need the Express backend and MongoDB. These public pages return 404 unless `NEXT_PUBLIC_ENABLE_CMS=true`.

@@ -7,11 +7,11 @@ export default function PageCta({ title, children }: { title: string; children: 
   return (
     <section className="py-14 sm:py-20">
       <div className="container mx-auto">
-        <div className="rounded-[2rem] bg-primary px-6 py-12 text-white sm:px-12 sm:py-16">
-          <h2 className="max-w-2xl text-balance font-heading text-3xl font-light leading-tight text-white sm:text-4xl">{title}</h2>
-          <p className="mt-4 max-w-xl leading-relaxed text-white/90">{children}</p>
+        <div data-reveal className="glow-bg rounded-[2rem] border border-gold-300/30 bg-coal-card px-6 py-12 text-paper sm:px-12 sm:py-16">
+          <h2 className="max-w-2xl text-balance text-3xl font-bold leading-tight sm:text-5xl">{title}</h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-paper/90">{children}</p>
           <ContactActions location="page_cta" dark className="mt-8" />
-          <p className="mt-6 text-white/90">
+          <p className="mt-6 text-paper/90">
             {siteConfig.phone.display}, {siteConfig.hours.label.toLowerCase()}
           </p>
         </div>

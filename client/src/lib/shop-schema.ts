@@ -10,6 +10,7 @@ export function opticianSchema() {
     name: siteConfig.name,
     alternateName: siteConfig.nameHi,
     url,
+    logo: `${url}${siteConfig.logoPath}`,
     image: `${url}${siteConfig.ogImage.path}`,
     telephone: siteConfig.phone.e164,
     address: {

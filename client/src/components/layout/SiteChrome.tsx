@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react';
 import Analytics from '@/components/common/Analytics';
+import SiteMotion from '@/components/motion/SiteMotion';
+import { cn } from '@/lib/utils';
 import FloatingContact from './FloatingContact';
 import Footer from './Footer';
 import Header from './Header';
 
-/** Header, footer, sticky contact bar and analytics around every public page. */
-export default function SiteChrome({ children, banner, lang }: { children: ReactNode; banner?: ReactNode; lang?: string }) {
+type Props = { children: ReactNode; banner?: ReactNode; lang?: string; dark?: boolean };
+
+/** Header, footer, sticky contact bar, scroll effects and analytics around every public page. */
+export default function SiteChrome({ children, banner, lang, dark = false }: Props) {
   return (
     <>
       <a
@@ -16,11 +20,12 @@ export default function SiteChrome({ children, banner, lang }: { children: React
       </a>
       {banner}
       <Header />
-      <main id="main" tabIndex={-1} lang={lang} className="flex-1 outline-none">
+      <main id="main" tabIndex={-1} lang={lang} className={cn('flex-1 outline-none', dark && 'site-dark')}>
         {children}
       </main>
       <Footer />
       <FloatingContact />
+      <SiteMotion />
       <Analytics />
     </>
   );

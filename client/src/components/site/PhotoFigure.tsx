@@ -6,7 +6,7 @@ type Props = { photo: Photo; sizes: string; priority?: boolean; caption?: boolea
 /** 4:3 shop photo. The box keeps its shape even if a replacement file has another ratio. */
 export default function PhotoFigure({ photo, sizes, priority = false, caption = true, className }: Props) {
   return (
-    <figure className={className}>
+    <figure data-reveal className={className}>
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -14,7 +14,7 @@ export default function PhotoFigure({ photo, sizes, priority = false, caption = 
         priority={priority}
         className="aspect-[4/3] w-full rounded-3xl bg-neutral-200 object-cover"
       />
-      {caption && photo.caption && <figcaption className="mt-3 text-neutral-700">{photo.caption}</figcaption>}
+      {caption && photo.caption && <figcaption className="mt-3 text-paper/90">{photo.caption}</figcaption>}
     </figure>
   );
 }

@@ -28,6 +28,17 @@ export default {
           soft: '#1a2236',
         },
         cream: '#faf7f2',
+        // Dark public theme: warm black and cream, plus the two colours of the shop's neon board
+        coal: {
+          DEFAULT: '#0c0b09',
+          soft: '#14120f',
+          card: '#1b1815',
+        },
+        paper: '#f6f1e6',
+        neon: {
+          yellow: '#fbbf24',
+          pink: '#ff4d6d',
+        },
         gold: {
           50: '#fbf7ef',
           100: '#f4ead5',
@@ -41,7 +52,7 @@ export default {
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-heading)', 'Georgia', 'serif'],
+        heading: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         hindi: ['var(--font-hindi)', 'Noto Sans Devanagari', 'sans-serif'],
       },
       boxShadow: {
@@ -57,6 +68,7 @@ export default {
         },
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
         'ken-burns': { from: { transform: 'scale(1)' }, to: { transform: 'scale(1.08)' } },
+        'line-up': { from: { transform: 'translateY(110%)' }, to: { transform: 'translateY(0)' } },
         progress: { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
       },
       animation: {
@@ -64,6 +76,7 @@ export default {
         'fade-up': 'fade-up .7s cubic-bezier(.16,1,.3,1) both',
         marquee: 'marquee 40s linear infinite',
         'ken-burns': 'ken-burns 12s ease-out both',
+        'line-up': 'line-up .9s cubic-bezier(.16,1,.3,1) both',
         progress: 'progress 6s linear both',
       },
     },

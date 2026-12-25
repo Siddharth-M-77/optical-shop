@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { Clock, Glasses, MapPin, Phone } from 'lucide-react';
+import { Clock, MapPin, Phone } from 'lucide-react';
 import TrackedLink from '@/components/common/TrackedLink';
 import WhatsAppIcon from '@/components/common/WhatsAppIcon';
+import Logo from './Logo';
 import { cmsEnabled, navigation, siteConfig } from '@/lib/site-config';
 
 const cmsLinks = [
@@ -20,13 +21,10 @@ export default function Footer() {
 
   return (
     // Bottom padding clears the sticky bar (phones) and the floating button (larger screens)
-    <footer className="mt-auto bg-ink pb-[calc(5rem+env(safe-area-inset-bottom))] text-white/80 md:pb-24">
+    <footer className="mt-auto border-t border-white/10 bg-coal glow-bg pb-[calc(5rem+env(safe-area-inset-bottom))] text-paper/90 md:pb-24">
       <div className="container mx-auto grid gap-10 pt-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="flex items-center gap-3 font-heading text-2xl text-white">
-            <Glasses className="h-6 w-6 shrink-0 text-gold-300" strokeWidth={1.75} aria-hidden="true" />
-            {siteConfig.name}
-          </p>
+          <Logo dark className="w-[270px]" />
           <address className="mt-4 not-italic">
             <p className="flex items-start gap-3 py-2 leading-relaxed">
               <MapPin className={`mt-0.5 ${icon}`} aria-hidden="true" />

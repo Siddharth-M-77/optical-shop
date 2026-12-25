@@ -55,6 +55,8 @@ export const siteConfig = {
   payments: ['Credit card', 'Debit card', 'Google Pay'],
   parking: 'Free street parking',
   priceNote: 'Call or WhatsApp for price',
+  /** Square 2048 px logo, also usable for the Google and WhatsApp business profiles. */
+  logoPath: '/logo.png',
   ogImage: { path: '/og-image.png', width: 1200, height: 630 },
   /** Update when page content changes; used as lastmod in sitemap.xml. */
   contentUpdated: '2026-12-24',
