@@ -13,7 +13,7 @@ import { prefersReducedMotion, whenIdle } from './when-idle';
  *   data-reveal-group    its children rise in one after another
  *   data-words           its child spans light up word by word
  *   data-marquee="-1|1"  row slides sideways with the scroll
- *   data-scatter         photos arrive at the top, bottom and middle while the section stays on screen
+ *   data-scatter         photos zoom in one after another from the top, bottom or middle of the screen
  *   data-fly             photo flies in from the left, below or the right and settles
  *   data-stack           cards shrink back as the next one covers them
  *   data-lens            a lens passes over blurred letters
@@ -55,15 +55,15 @@ type Trigger = typeof import('gsap/ScrollTrigger').ScrollTrigger;
 type Locomotive = typeof import('locomotive-scroll').default;
 
 const HEADER = 72;
-/** Where photos land, in % of the screen, and the side they come from. Neighbours never share a spot. */
+/** Where each photo first appears, measured from the middle of the screen (1 = full width or height). */
 const SPOTS = [
-  { x: 21, y: 38, from: 'top' },
-  { x: 79, y: 68, from: 'bottom' },
-  { x: 50, y: 53, from: 'middle' },
-  { x: 21, y: 68, from: 'bottom' },
-  { x: 79, y: 38, from: 'top' },
-  { x: 50, y: 53, from: 'middle' },
-] as const;
+  { x: -0.3, y: -0.26 }, // top left
+  { x: 0.3, y: 0.26 }, // bottom right
+  { x: 0, y: -0.3 }, // top middle
+  { x: -0.3, y: 0.26 }, // bottom left
+  { x: 0.3, y: -0.26 }, // top right
+  { x: 0, y: 0 }, // middle
+];
 const all = (selector: string, root: ParentNode = document) => Array.from(root.querySelectorAll<HTMLElement>(selector));
 const belowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
 
@@ -102,7 +102,7 @@ function start(gsap: Gsap, ScrollTrigger: Trigger, LocomotiveScroll: Locomotive)
 
     all('[data-scatter]').forEach((section) => {
       const cards = all('li', section);
-      const size = () => (section.style.height = `${window.innerHeight * (1.4 + cards.length * 0.5)}px`);
+      const size = () => (section.style.height = `${window.innerHeight * (1.4 + cards.length * 0.75)}px`);
       section.dataset.on = '';
       size();
       ScrollTrigger.addEventListener('refreshInit', size);
@@ -115,28 +115,21 @@ function start(gsap: Gsap, ScrollTrigger: Trigger, LocomotiveScroll: Locomotive)
       // Load the photos shortly before they are needed: off-screen lazy images would pop in late
       ScrollTrigger.create({ trigger: section, start: 'top 200%', once: true, onEnter: () => all('img', section).forEach((img) => ((img as HTMLImageElement).loading = 'eager')) });
 
-      const wide = window.innerWidth >= 768;
-      const stay = wide ? 2.1 : 1.3; // photos on screen together: about three, or two on phones
-      const staying = cards.length - (wide ? 3 : 2); // the last ones do not leave
       const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 55%', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } });
+      timeline.to(section.querySelector('h2'), { autoAlpha: 0, scale: 1.6, duration: 0.6, ease: 'power1.in' }, 0.35);
       cards.forEach((card, i) => {
-        const { x, y, from } = SPOTS[i % SPOTS.length];
-        const tilt = (i % 2 ? 1 : -1) * 3;
-        const away = from === 'top' ? -1 : from === 'bottom' ? 1 : 0;
-        card.style.setProperty('--x', `${x}%`);
-        card.style.setProperty('--y', `${y}%`);
+        const spot = SPOTS[i % SPOTS.length];
+        card.style.zIndex = String(cards.length - i); // the photo zooming past is in front of the next one
         timeline.fromTo(
           card,
-          { y: () => away * window.innerHeight * 0.85, scale: away ? 0.8 : 0.1, rotation: tilt * 7, autoAlpha: 0 },
-          { y: 0, scale: 1, rotation: tilt, autoAlpha: 1, duration: 1, ease: 'power2.out' },
+          { x: () => spot.x * window.innerWidth, y: () => spot.y * window.innerHeight, scale: 0.06, rotation: spot.x * 40 },
+          { x: 0, y: 0, scale: 1, rotation: 0, duration: 1, ease: 'power1.inOut' },
           i
         );
-        if (i < staying) {
-          timeline.to(card, { y: () => (away || -1) * window.innerHeight * -0.3, scale: 0.7, rotation: -tilt * 3, autoAlpha: 0, duration: 0.9, ease: 'power1.in' }, i + stay);
-        }
+        timeline.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'none' }, i);
+        // Whole photo stays readable for a moment, then it zooms past the visitor. The last one stays.
+        if (i < cards.length - 1) timeline.to(card, { scale: 2.6, autoAlpha: 0, duration: 0.6, ease: 'power2.in' }, i + 1.3);
       });
-      // The title makes room once the second photo arrives
-      timeline.to(section.querySelector('h2'), { autoAlpha: 0, scale: 0.85, duration: 0.7 }, 1.1);
       timeline.to({}, { duration: 0.6 });
     });
 

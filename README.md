@@ -177,7 +177,7 @@ If `.next.previous` is missing, run `npm run build` instead of the `rm`/`mv` lin
 - `client/src/components/motion/glasses-scene.ts` is the three.js glasses on the home page.
 - `client/src/components/motion/Intro.tsx` is the opening animation, shown once per browser session. To remove it, delete `<Intro />` from `client/src/app/(site)/layout.tsx`.
 - The scripts load after the page is ready. Visitors with "reduce motion" switched on, or without JavaScript or WebGL, get the same content without animation.
-- Photos from Admin > Gallery appear on the home page automatically: the first 24 in the scroll scene at the top, any others (up to 200 in total) in a photo wall further down.
+- Photos from Admin > Gallery appear on the home page automatically: the first 12 in the scroll scene at the top, any others (up to 200 in total) in a photo wall further down.
 
 ## Optional CMS
 

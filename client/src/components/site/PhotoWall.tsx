@@ -7,7 +7,7 @@ type Props = { photos: Photo[]; title: string; scatter?: boolean };
 /**
  * Photos from Admin > Gallery in rows. Each keeps its own shape, so nothing is cropped.
  * On scroll they fly into their row (data-fly), or with `scatter` the section stays on screen while
- * photos arrive at its top, bottom and middle (data-scatter). See SiteMotion and globals.css.
+ * photos zoom in one after another (data-scatter). See SiteMotion and globals.css.
  */
 export default function PhotoWall({ photos, title, scatter = false }: Props) {
   return (
@@ -26,7 +26,7 @@ export default function PhotoWall({ photos, title, scatter = false }: Props) {
                     src={src.src}
                     alt={alt}
                     fill
-                    sizes={`(min-width: 1024px) ${Math.round(480 * ratio)}px, (min-width: 640px) ${Math.round(390 * ratio)}px, ${Math.round(Math.min(94, 80 * ratio))}vw`}
+                    sizes={scatter ? `(min-width: 768px) ${Math.round(76 * ratio)}vh, 86vw` : `(min-width: 1024px) ${Math.round(480 * ratio)}px, (min-width: 640px) ${Math.round(390 * ratio)}px, ${Math.round(Math.min(94, 80 * ratio))}vw`}
                     className="object-contain transition-transform duration-700 group-hover:scale-105"
                   />
                   {caption && <figcaption className="absolute inset-x-0 bottom-0 bg-coal/80 px-4 py-2 text-paper">{caption}</figcaption>}

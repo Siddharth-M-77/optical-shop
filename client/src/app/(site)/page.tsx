@@ -39,7 +39,7 @@ const serviceIcons: Record<ServiceKey, typeof Eye> = {
 };
 
 /** More than this would make the scroll scene endless. The rest go to a photo wall further down. */
-const SCATTER_PHOTOS = 24;
+const SCATTER_PHOTOS = 12;
 
 export default async function HomePage() {
   const { name, nameHi, village, nearbyTown, district, address, hours, payments, parking } = siteConfig;
