@@ -89,7 +89,7 @@ export default async function HomePage() {
       <div aria-hidden="true" className="select-none overflow-hidden border-y border-white/10 bg-coal-soft py-6">
         {[-1, 1].map((direction) => (
           <div key={direction} data-marquee={direction} className="flex w-max items-center">
-            {[...services, ...services, ...services].map((s, i) => {
+            {[0, 1, 2].flatMap(() => (direction < 0 ? services : services.toReversed())).map((s, i) => {
               const Icon = serviceIcons[s.key];
               return (
                 <span key={i} className={`flex items-center gap-6 whitespace-nowrap pr-6 text-5xl font-extrabold tracking-tight sm:text-7xl ${direction < 0 ? 'text-paper' : 'text-gold-300'}`}>

@@ -168,8 +168,14 @@ function start(gsap: Gsap, ScrollTrigger: Trigger, LocomotiveScroll: Locomotive)
     });
 
     all('[data-marquee]').forEach((row) => {
-      const direction = Number(row.dataset.marquee);
-      gsap.fromTo(row, { xPercent: direction > 0 ? -35 : 0 }, { xPercent: direction > 0 ? 0 : -35, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
+      // Slow enough to read: about a third of the screen width while the row crosses the whole screen
+      const travel = () => -Math.min(window.innerWidth * 0.35, 420);
+      const left = Number(row.dataset.marquee) < 0;
+      gsap.fromTo(
+        row,
+        { x: () => (left ? 0 : travel()) },
+        { x: () => (left ? travel() : 0), ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 1, invalidateOnRefresh: true } }
+      );
     });
 
     all('[data-words]').forEach((text) => {
