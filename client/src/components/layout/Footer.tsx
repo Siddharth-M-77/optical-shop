@@ -28,7 +28,11 @@ export default function Footer() {
           <address className="mt-4 not-italic">
             <p className="flex items-start gap-3 py-2 leading-relaxed">
               <MapPin className={`mt-0.5 ${icon}`} aria-hidden="true" />
-              {siteConfig.address.full}
+              <span>
+                {siteConfig.address.full}
+                <br />
+                Zila {siteConfig.district}, {siteConfig.nearbyTown} ke paas
+              </span>
             </p>
             <TrackedLink kind="call" location="footer" className={row}>
               <Phone className={icon} aria-hidden="true" />

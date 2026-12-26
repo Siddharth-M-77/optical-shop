@@ -27,7 +27,7 @@ export const metadata = pageMetadata({
   path: '/',
   title: `${siteConfig.name} | Optical Shop in Baghauli, Khalilabad`,
   description:
-    'Baghauli, Khalilabad ke paas chashme ki dukaan: eye test, naye frames, lenses, chashma repair aur delivery. Har din 10:00 se 21:00. Call ya WhatsApp karein.',
+    'Sant Kabir Nagar mein chasma ghar: Baghauli, Khalilabad ke paas. Eye test, naye frames, lenses, chashma repair aur delivery. Har din 10:00 se 21:00.',
 });
 
 const serviceIcons: Record<ServiceKey, typeof Eye> = {
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <section className="py-20 sm:py-32">
         <div className="container mx-auto">
           <h2 data-reveal className="section-title text-balance">
-            Your local optical shop in Baghauli
+            Your chasma ghar in {district}
           </h2>
           <Words className="mt-8 max-w-5xl text-2xl font-semibold leading-snug sm:text-4xl sm:leading-snug">
             {`${name} ${village} mein Banjariya Road par hai. ${nearbyTown} aur ${district} zile ke aas-paas ke gaon se aane wale log yahan naya chashma banwane, lens badalwane ya purana chashma theek karwane aa sakte hain.`}

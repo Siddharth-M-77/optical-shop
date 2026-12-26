@@ -22,6 +22,10 @@ export function opticianSchema() {
       addressCountry: address.countryCode,
     },
     geo: { '@type': 'GeoCoordinates', latitude: geo.latitude, longitude: geo.longitude },
+    areaServed: [
+      { '@type': 'City', name: `${siteConfig.nearbyTown}, ${address.region}` },
+      { '@type': 'AdministrativeArea', name: `${siteConfig.district}, ${address.region}` },
+    ],
     hasMap: siteConfig.maps.place,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',

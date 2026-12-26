@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ContactActions from '@/components/site/ContactActions';
 import PageCta from '@/components/site/PageCta';
 import PageIntro from '@/components/site/PageIntro';
 import ShopPhoto from '@/components/site/ShopPhoto';
@@ -8,16 +9,16 @@ import { services, siteConfig } from '@/lib/site-config';
 
 export const metadata = pageMetadata({
   path: '/about',
-  title: `Dukaan ke Baare Mein | ${siteConfig.name}, Baghauli`,
+  title: `Chasma Ghar in ${siteConfig.district} | ${siteConfig.name}`,
   description:
-    `${siteConfig.name}, Banjariya Road, Baghauli ki chashme ki dukaan hai. Yahan kya milta hai, kab khulti hai aur kaise pahunchein, yahan padhein.`,
+    `${siteConfig.district} zile ke Baghauli mein chashme ki dukaan. Yahan kya hota hai, kab khulti hai aur Khalilabad ya aas-paas se kaise pahunchein, padhein.`,
 });
 
 export default function AboutPage() {
   const { name, village, nearbyTown, district, hours, payments, parking } = siteConfig;
   return (
     <>
-      <PageIntro crumb="About" path="/about" title={`About ${name}`}>
+      <PageIntro crumb="About" path="/about" title={`${name}, a chasma ghar in ${district}`}>
         <p>
           {name} {village} ki ek chashme ki dukaan hai. Dukaan Banjariya Road par hai, {nearbyTown} sheher ke paas, {district} zile mein.
         </p>
@@ -68,6 +69,23 @@ export default function AboutPage() {
           <Link href="/contact" className="text-link mt-8 inline-flex min-h-11 items-center">
             Pata, map aur raasta dekhein
           </Link>
+        </div>
+      </section>
+
+      <section className="py-14 sm:py-20">
+        <div className="container mx-auto">
+          <h2 data-reveal className="section-title">Coming from elsewhere in {district}</h2>
+          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-paper/90">
+            <p>
+              Dukaan {village} mein hai, {nearbyTown} sheher ke andar nahi. Google Maps mein &ldquo;{name}&rdquo; likhein aur dekh lein ki
+              pata Banjariya Road, {village} hi hai, kyunki zile mein milte-julte naam ki aur bhi dukaanein hain.
+            </p>
+            <p>
+              Door se aa rahe hain to nikalne se pehle call kar lein. Eye test ka time, frame ya lens ki availability aur delivery
+              aapke area tak hogi ya nahi, sab phone par poochh sakte hain.
+            </p>
+          </div>
+          <ContactActions location="about_district" directions className="mt-8" />
         </div>
       </section>
 

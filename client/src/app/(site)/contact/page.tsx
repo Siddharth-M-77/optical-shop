@@ -14,9 +14,9 @@ const EnquiryForm = process.env.NEXT_PUBLIC_ENABLE_CMS === 'true' ? dynamic(() =
 
 export const metadata = pageMetadata({
   path: '/contact',
-  title: `Pata, Phone aur Raasta | ${siteConfig.name}, Baghauli`,
+  title: `Address, Directions from ${siteConfig.nearbyTown} | ${siteConfig.name}`,
   description:
-    `${siteConfig.name}: ${siteConfig.address.full}. Phone ${siteConfig.phone.display}. ${siteConfig.hours.label}. Map dekhein.`,
+    `${siteConfig.nearbyTown} se chashme ki dukaan ka raasta: Banjariya Road, Baghauli, ${siteConfig.district}. Phone ${siteConfig.phone.display}. ${siteConfig.hours.label}.`,
 });
 
 function Row({ icon: Icon, term, children }: { icon: LucideIcon; term: string; children: ReactNode }) {
@@ -30,12 +30,12 @@ function Row({ icon: Icon, term, children }: { icon: LucideIcon; term: string; c
 }
 
 export default function ContactPage() {
-  const { name, village, nearbyTown, address, phone, hours, payments, parking } = siteConfig;
+  const { name, village, nearbyTown, district, address, phone, hours, payments, parking } = siteConfig;
   return (
     <>
       <PageIntro crumb="Contact" path="/contact" title="Address, phone and directions">
         <p>
-          Dukaan {village} mein hai, {nearbyTown} sheher mein nahi. Pehli baar aa rahe hain to neeche ke button se Google Maps par raasta
+          Dukaan {district} zile ke {village} mein hai, {nearbyTown} sheher mein nahi. Pehli baar aa rahe hain to neeche ke button se Google Maps par raasta
           khol lein.
         </p>
         <ContactActions location="contact_intro" directions className="pt-4" />
@@ -69,6 +69,27 @@ export default function ContactPage() {
             <h2 data-reveal className="section-title mb-6">Find us on the map</h2>
             <ShopMap location="contact_map" />
           </div>
+        </div>
+      </section>
+      <section className="border-t border-white/10 bg-coal-soft py-14 sm:py-20">
+        <div className="container mx-auto">
+          <h2 data-reveal className="section-title">Coming from {nearbyTown}</h2>
+          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-paper/90">
+            <p>
+              {nearbyTown} mein chashme ki dukaan dhoondh rahe hain to {village} ki hamari dukaan bhi dekh sakte hain: eye test, naye
+              frames, lenses aur chashma repair yahan ho jaate hain. {hours.label} khuli rehti hai.
+            </p>
+            <p>Neeche ka link {nearbyTown} se dukaan tak ka raasta, doori aur abhi lagne wala time Google Maps mein dikhata hai.</p>
+          </div>
+          <TrackedLink
+            kind="direction"
+            location="contact_from_town"
+            href={`${siteConfig.maps.directions}&origin=${encodeURIComponent(`${nearbyTown}, Uttar Pradesh`)}`}
+            className="btn-gold mt-8 text-base"
+          >
+            <MapPin className="h-5 w-5" aria-hidden="true" />
+            {nearbyTown} se raasta dekhein
+          </TrackedLink>
         </div>
       </section>
       {EnquiryForm && <EnquiryForm />}

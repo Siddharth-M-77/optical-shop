@@ -59,7 +59,7 @@ export const siteConfig = {
   logoPath: '/logo.png',
   ogImage: { path: '/og-image.png', width: 1200, height: 630 },
   /** Update when page content changes; used as lastmod in sitemap.xml. */
-  contentUpdated: '2026-12-24',
+  contentUpdated: '2026-12-26',
 } as const;
 
 export type NavItem = { href: string; label: string };
